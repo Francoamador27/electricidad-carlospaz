@@ -12,7 +12,7 @@ type Props = {
   imagen?: string;
   /** Otras formas de buscar el servicio, ej. "Colocación de split". */
   otrosNombres?: string[];
-  /** Variantes que se ofrecen (split inverter, preinstalación...), como catálogo del servicio. */
+  /** Variantes que se ofrecen (split en casas, en locales...), como catálogo del servicio. */
   variantes?: { titulo: string; texto: string }[];
 };
 

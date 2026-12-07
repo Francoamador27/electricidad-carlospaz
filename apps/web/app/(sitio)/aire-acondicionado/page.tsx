@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     "instalador de aire acondicionado Carlos Paz",
     "instalación de split Carlos Paz",
     "colocación de aire acondicionado Punilla",
-    "instalación aire acondicionado inverter Carlos Paz",
+    "instalación de split frío calor Carlos Paz",
     "colocación de split Carlos Paz",
     "instalar aire acondicionado Villa Carlos Paz",
     "instalador de split Punilla",
@@ -62,15 +62,10 @@ const ICONOS = [
     <rect x="2" y="5" width="20" height="8" rx="2" />
     <path d="M5 10h14M7 16v3M12 16v4M17 16v3" />
   </svg>,
-  // Inverter (ahorro)
-  <svg key="inverter" {...icono}>
-    <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7" />
-    <path d="M9 4l3 3 3-3M9 20l3-3 3 3" />
-  </svg>,
-  // Obra
-  <svg key="obra" {...icono}>
-    <path d="M3 10.5L12 2l9 8.5V21H3V10.5z" />
-    <path d="M9 21v-6h6v6" />
+  // Local comercial
+  <svg key="local" {...icono}>
+    <path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18" />
+    <path d="M9 20v-6h6v6" />
   </svg>,
   // Traslado
   <svg key="traslado" {...icono}>
@@ -117,9 +112,9 @@ const ELECTRICIDAD = [
     texto: "Agregamos la toma donde va la unidad interior, tomada del circuito que corresponde.",
   },
   {
-    href: "/servicios/instalaciones-domiciliarias",
-    titulo: "Obra nueva o reforma",
-    texto: "Dejamos previstos los aires de toda la casa junto con la instalación eléctrica.",
+    href: "/servicios/reparaciones-electricas",
+    titulo: "Salta la térmica con el aire",
+    texto: "Si un equipo ya instalado hace saltar la luz, buscamos la causa y dejamos la protección que corresponde.",
   },
 ];
 
@@ -219,7 +214,7 @@ export default function AireAcondicionadoPage() {
       <section className="py-14 md:py-20 bg-white">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
           <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-8">{contenido.detalleTitulo}</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {contenido.detalle.map((d, i) => (
               <div key={d.titulo} className="border border-warm-border rounded p-6">
                 <div className="text-copper-dark mb-4">{ICONOS[i]}</div>

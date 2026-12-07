@@ -290,16 +290,12 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
     detalleTitulo: "Qué aires acondicionados instalamos",
     detalle: [
       {
-        titulo: "Split frío/calor",
-        texto: "El más común en casas y departamentos. Lo dejamos fijado, conectado y probado en frío y en calor.",
+        titulo: "Split frío/calor en casas y departamentos",
+        texto: "Es lo que más instalamos. Lo dejamos fijado, conectado y probado en frío y en calor. También colocamos equipos inverter.",
       },
       {
-        titulo: "Split inverter",
-        texto: "Consume menos y hace menos ruido. Pide una instalación cuidada: vacío bien hecho y conexiones sin pérdidas.",
-      },
-      {
-        titulo: "Preinstalación en obra",
-        texto: "Si estás construyendo o reformando, dejamos las cañerías, el desagüe y la línea eléctrica embutidos antes del revoque.",
+        titulo: "Split en locales comerciales",
+        texto: "Para el salón, la oficina o el consultorio. Coordinamos el horario para no frenar la atención al público.",
       },
       {
         titulo: "Traslado de un equipo",

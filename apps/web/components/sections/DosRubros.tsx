@@ -28,7 +28,7 @@ const RUBROS = [
     Icon: CopoIcon,
     etiqueta: "Aire acondicionado",
     titulo: "Instalación de aire acondicionado",
-    puntos: ["Colocación de splits frío/calor e inverter", "Línea eléctrica y térmica propias del equipo", "Preinstalación en obra y traslado de equipos"],
+    puntos: ["Colocación de splits frío/calor en casas y locales", "Línea eléctrica y térmica propias del equipo", "Traslado de equipos de un ambiente a otro"],
     href: RUTA_AIRE,
     cta: "Ver instalación de aires",
     oscuro: true,
