@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   NOMBRE_COBRO,
   diasQueOcupa,
@@ -41,9 +41,38 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const linkNuevo = (fecha: string, hora?: string) =>
   `/admin/agenda/editar?fecha=${fecha}${hora ? `&hora=${hora}` : ""}`;
 
+// Deslizar con el dedo hacia los costados (mes, semana o día siguiente/anterior), como en el
+// Calendario del teléfono. El scroll vertical no se toca.
+function useDeslizar(alSiguiente: () => void, alAnterior: () => void) {
+  const inicio = useRef<{ x: number; y: number } | null>(null);
+  return {
+    onTouchStart: (e: React.TouchEvent) => {
+      const t = e.touches[0];
+      inicio.current = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+    },
+    onTouchEnd: (e: React.TouchEvent) => {
+      const desde = inicio.current;
+      inicio.current = null;
+      if (!desde) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - desde.x;
+      const dy = t.clientY - desde.y;
+      if (Math.abs(dx) < 56 || Math.abs(dx) < Math.abs(dy) * 1.6) return;
+      if (dx < 0) alSiguiente();
+      else alAnterior();
+    },
+  };
+}
+
+const minutosAhora = () => {
+  const [h, m] = horaLocal(new Date()).split(":").map(Number);
+  return h * 60 + m;
+};
+
 function rango(vista: Vista, fecha: string): { desde: string; hasta: string } {
-  if (vista === "dia") return { desde: fecha, hasta: fecha };
-  if (vista === "semana") {
+  // La vista Día carga la semana entera: la tira de días muestra cuáles tienen trabajos y
+  // cambiar de día dentro de la semana no espera a la red.
+  if (vista === "dia" || vista === "semana") {
     const lunes = inicioSemana(fecha);
     return { desde: lunes, hasta: sumarDias(lunes, 6) };
   }
@@ -167,21 +196,24 @@ function VistaMes({ fecha, setFecha, dias, onAbrir }: { fecha: string; setFecha:
     else setFecha(d);
   };
   const semanas = grillaMes(Number(fecha.slice(0, 4)), Number(fecha.slice(5, 7)));
+  const [sentido, setSentido] = useState<"sig" | "ant" | null>(null);
   const cambiarMes = (delta: number) => {
     const d = new Date(`${fecha.slice(0, 7)}-01T12:00:00Z`);
     d.setUTCMonth(d.getUTCMonth() + delta);
+    setSentido(delta > 0 ? "sig" : "ant");
     setFecha(d.toISOString().slice(0, 10));
   };
+  const deslizar = useDeslizar(() => cambiarMes(1), () => cambiarMes(-1));
   return (
     <>
       <Navegador texto={tituloMes(fecha)} onAnterior={() => cambiarMes(-1)} onSiguiente={() => cambiarMes(1)} onHoy={() => setFecha(hoy)} />
-      <div className="ios-card p-2 mb-5">
+      <div className="ios-card ios-deslizable p-2 mb-5 overflow-hidden" {...deslizar}>
         <div className="grid grid-cols-7 text-center text-[11px] font-semibold ios-secundario mb-1" aria-hidden="true">
           {["L", "M", "M", "J", "V", "S", "D"].map((d, i) => (
             <span key={i}>{d}</span>
           ))}
         </div>
-        <div role="grid" aria-label={tituloMes(fecha)}>
+        <div role="grid" aria-label={tituloMes(fecha)} key={fecha.slice(0, 7)} className={sentido ? `ios-mes-${sentido}` : undefined}>
           {semanas.map((semana) => (
             <div role="row" key={semana[0]} className="grid grid-cols-7">
               {semana.map((d) => {
@@ -220,13 +252,14 @@ function VistaSemana({ fecha, setFecha, dias, onAbrir }: { fecha: string; setFec
   const domingo = sumarDias(lunes, 6);
   const corto = new Intl.DateTimeFormat("es-AR", { timeZone: "UTC", day: "numeric", month: "short" });
   const texto = `${corto.format(new Date(`${lunes}T12:00:00Z`))} – ${corto.format(new Date(`${domingo}T12:00:00Z`))}`;
+  const deslizar = useDeslizar(() => setFecha(sumarDias(fecha, 7)), () => setFecha(sumarDias(fecha, -7)));
   return (
-    <>
+    <div className="ios-deslizable" {...deslizar}>
       <Navegador texto={texto} onAnterior={() => setFecha(sumarDias(fecha, -7))} onSiguiente={() => setFecha(sumarDias(fecha, 7))} onHoy={() => setFecha(hoyLocal())} />
       {Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i)).map((d) => (
         <ListaDia key={d} dia={d} trabajos={dias.get(d) ?? []} onAbrir={onAbrir} vacio="Libre" agregar />
       ))}
-    </>
+    </div>
   );
 }
 
@@ -243,11 +276,45 @@ function VistaDia({ fecha, setFecha, dias, onAbrir }: { fecha: string; setFecha:
   const desdeHora = Math.min(7, ...conHora.map((t) => Math.floor(minutos(t.inicio) / 60)));
   const hastaHora = Math.max(21, ...conHora.map((t) => Math.ceil(minutos(t.fin) / 60)));
   const horas = Array.from({ length: hastaHora - desdeHora + 1 }, (_, i) => desdeHora + i);
+  const hoy = hoyLocal();
+  const lunes = inicioSemana(fecha);
+  const deslizar = useDeslizar(() => setFecha(sumarDias(fecha, 1)), () => setFecha(sumarDias(fecha, -1)));
+  // Línea roja de "ahora" (solo hoy), que avanza sola.
+  const [ahora, setAhora] = useState(minutosAhora);
+  useEffect(() => {
+    const reloj = setInterval(() => setAhora(minutosAhora()), 60_000);
+    return () => clearInterval(reloj);
+  }, []);
+  const verAhora = fecha === hoy && ahora >= desdeHora * 60 && ahora <= hastaHora * 60;
   return (
-    <>
+    <div className="ios-deslizable" {...deslizar}>
       <Navegador texto={capital(nombreDia(fecha))} onAnterior={() => setFecha(sumarDias(fecha, -1))} onSiguiente={() => setFecha(sumarDias(fecha, 1))} onHoy={() => setFecha(hoyLocal())} />
+      <div className="ios-card ios-tira mb-4" role="group" aria-label="Días de la semana">
+        {Array.from({ length: 7 }, (_, i) => sumarDias(lunes, i)).map((d, i) => {
+          const cantidad = (dias.get(d) ?? []).length;
+          return (
+            <button
+              key={d}
+              type="button"
+              aria-pressed={d === fecha}
+              aria-label={`${capital(nombreDia(d))}${cantidad ? `, ${cantidad} ${cantidad === 1 ? "trabajo" : "trabajos"}` : ""}`}
+              onClick={() => setFecha(d)}
+              className={`ios-dia ${d === hoy ? "ios-dia-hoy" : ""}`}
+            >
+              <small aria-hidden="true">{"LMMJVSD"[i]}</small>
+              <span className="ios-dia-numero">{Number(d.slice(8))}</span>
+              <span className="flex gap-0.5 h-1.5" aria-hidden="true">
+                {(dias.get(d) ?? []).slice(0, 3).map((t) => (
+                  <span key={t.id} className="w-1.5 h-1.5 rounded-full" style={{ background: COLOR_ESTADO[t.estado] }} />
+                ))}
+              </span>
+            </button>
+          );
+        })}
+      </div>
       {completos.length > 0 && <ListaDia dia={fecha} trabajos={completos} onAbrir={onAbrir} agregar />}
       <div className="ios-card relative" style={{ height: (horas.length - 1) * ALTO_HORA + 24 }}>
+        {verAhora && <span className="ios-ahora" aria-hidden="true" style={{ top: 12 + ((ahora - desdeHora * 60) / 60) * ALTO_HORA }} />}
         {horas.map((h, i) => (
           <div key={h} className="absolute left-0 right-0 flex items-start gap-2 px-3" style={{ top: 12 + i * ALTO_HORA - 8 }}>
             <span className="w-10 text-[11px] ios-secundario tabular-nums">{String(h).padStart(2, "0")}:00</span>
@@ -290,7 +357,7 @@ function VistaDia({ fecha, setFecha, dias, onAbrir }: { fecha: string; setFecha:
           </p>
         )}
       </div>
-    </>
+    </div>
   );
 }
 
@@ -362,13 +429,13 @@ function Agenda() {
   const cerrar = useCallback(() => router.replace("/admin/agenda", { scroll: false }), [router]);
 
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-3xl ios-con-fab">
       <div className="flex items-center justify-between gap-3 mb-4">
         <h1 className="ios-titulo-grande">Agenda</h1>
         <Link
           href={`/admin/agenda/editar?fecha=${vista === "lista" ? hoyLocal() : fecha}`}
           aria-label="Nuevo trabajo"
-          className="ios-boton w-11 px-0! text-2xl leading-none"
+          className="ios-boton ios-fab"
         >
           +
         </Link>

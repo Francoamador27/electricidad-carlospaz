@@ -121,7 +121,15 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (errorConexion) {
     contenido = <p className="p-8 text-red-700">{errorConexion}</p>;
   } else if (usuario === undefined) {
-    contenido = <p className="p-8 ios-secundario">Cargando...</p>;
+    // Pantalla de inicio de la app: ícono y giro, como al abrir una app del teléfono.
+    contenido = (
+      <div className="ios-inicio" role="status" aria-label="Cargando">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/admin/iconos/icono-192.png" alt="" width={84} height={84} className="rounded-[20px]" />
+        <span className="ios-girar" aria-hidden="true" />
+        <span className="sr-only">Cargando...</span>
+      </div>
+    );
   } else if (usuario === null) {
     contenido = <Login alEntrar={setUsuario} />;
   } else {
@@ -200,7 +208,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                   </button>
                 </div>
               )}
-              {children}
+              <div key={ruta} className="ios-pantalla">
+                {children}
+              </div>
             </main>
           </div>
 

@@ -73,7 +73,16 @@ export function Estado({ estado }: { estado: string }) {
 }
 
 export function Cargando() {
-  return <p className="text-slate-500 text-sm">Cargando...</p>;
+  // Bloques con brillo con la forma de una pantalla del panel: se siente más rápido que un texto.
+  return (
+    <div role="status" aria-label="Cargando" className="space-y-3 max-w-3xl">
+      <span className="sr-only">Cargando...</span>
+      <div className="ios-esqueleto h-9 w-40" aria-hidden="true" />
+      <div className="ios-esqueleto h-24" aria-hidden="true" />
+      <div className="ios-esqueleto h-14" aria-hidden="true" />
+      <div className="ios-esqueleto h-14" aria-hidden="true" />
+    </div>
+  );
 }
 
 export function MensajeError({ texto }: { texto: string | null }) {

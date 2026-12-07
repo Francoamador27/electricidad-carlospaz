@@ -14,6 +14,7 @@ import {
   hoyLocal,
   leerCoordenadasMaps,
   linkMapaEmbebido,
+  nombreDia,
   pesosACentavos,
   sumarDias,
   type EstadoTrabajo,
@@ -23,7 +24,7 @@ import { Interruptor } from "@/components/admin/ios";
 import { Boton, Cargando, MensajeError, claseInput, errorDe } from "@/components/admin/ui";
 import { useLista, useServicios } from "@/components/admin/useEditor";
 import { adminApi, ErrorApi, mensajeError } from "@/lib/admin-api";
-import type { TrabajoDetalle } from "@/lib/agenda";
+import type { Trabajo, TrabajoDetalle } from "@/lib/agenda";
 
 type Form = {
   titulo: string;
@@ -60,11 +61,70 @@ const AVISOS = [
   { valor: "1440", nombre: "1 día antes" },
 ];
 
-// Hora de fin por defecto: dos horas después del inicio (sin pasar de las 23:59).
-function dosHorasDespues(hora: string): string {
+const aMinutos = (hora: string) => {
   const [h, m] = hora.split(":").map(Number);
-  const fin = Math.min(h * 60 + m + 120, 23 * 60 + 59);
+  return h * 60 + m;
+};
+
+// Suma minutos a una hora "HH:MM" (sin pasar de las 23:59).
+function sumarMinutos(hora: string, minutos: number): string {
+  const fin = Math.min(aMinutos(hora) + minutos, 23 * 60 + 59);
   return `${String(Math.floor(fin / 60)).padStart(2, "0")}:${String(fin % 60).padStart(2, "0")}`;
+}
+
+// Hora de fin por defecto: dos horas después del inicio.
+const dosHorasDespues = (hora: string) => sumarMinutos(hora, 120);
+
+// ---------- Elegir el turno rápido ----------
+
+const DIAS_RAPIDOS = 14;
+const DURACIONES = [
+  { minutos: 30, nombre: "30 min" },
+  { minutos: 60, nombre: "1 h" },
+  { minutos: 120, nombre: "2 h" },
+  { minutos: 180, nombre: "3 h" },
+  { minutos: 240, nombre: "4 h" },
+  { minutos: 480, nombre: "8 h" },
+];
+const ES_FECHA = /^\d{4}-\d{2}-\d{2}$/;
+const ES_HORA = /^\d{2}:\d{2}$/;
+const diaCorto = new Intl.DateTimeFormat("es-AR", { timeZone: "UTC", weekday: "short" });
+const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const diasEntre = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00Z`) - Date.parse(`${a}T12:00:00Z`)) / 86_400_000);
+
+function textoDuracion(minutos: number): string {
+  const h = Math.floor(minutos / 60);
+  const m = minutos % 60;
+  return [h && `${h} h`, m && `${m} min`].filter(Boolean).join(" ");
+}
+
+type Turno = Pick<Form, "todoElDia" | "fechaDesde" | "horaDesde" | "fechaHasta" | "horaHasta">;
+
+// Minutos del turno si empieza y termina el mismo día; null si no aplica.
+function duracionDe(f: Turno): number | null {
+  if (f.todoElDia || f.fechaDesde !== f.fechaHasta || !ES_HORA.test(f.horaDesde) || !ES_HORA.test(f.horaHasta)) return null;
+  return aMinutos(f.horaHasta) - aMinutos(f.horaDesde);
+}
+
+// El turno en una línea, para confirmar de un vistazo lo que se está agendando.
+function resumenTurno(f: Turno): { texto: string; error: boolean } {
+  if (!ES_FECHA.test(f.fechaDesde) || !ES_FECHA.test(f.fechaHasta)) return { texto: "Elegí la fecha del trabajo.", error: false };
+  const dia = capital(nombreDia(f.fechaDesde));
+  if (f.todoElDia) {
+    const cantidad = diasEntre(f.fechaDesde, f.fechaHasta) + 1;
+    return cantidad <= 1
+      ? { texto: `${dia} · todo el día`, error: false }
+      : { texto: `${dia} → ${nombreDia(f.fechaHasta)} · ${cantidad} días`, error: false };
+  }
+  if (!ES_HORA.test(f.horaDesde) || !ES_HORA.test(f.horaHasta)) return { texto: `${dia} · falta el horario`, error: false };
+  if (f.fechaDesde !== f.fechaHasta) {
+    return f.fechaHasta < f.fechaDesde
+      ? { texto: "El trabajo termina antes de empezar: revisá las fechas.", error: true }
+      : { texto: `${dia} ${f.horaDesde} → ${nombreDia(f.fechaHasta)} ${f.horaHasta}`, error: false };
+  }
+  const minutos = aMinutos(f.horaHasta) - aMinutos(f.horaDesde);
+  if (minutos <= 0) return { texto: "El trabajo termina antes de empezar: revisá el horario.", error: true };
+  return { texto: `${dia} · ${f.horaDesde} a ${f.horaHasta} · ${textoDuracion(minutos)}`, error: false };
 }
 
 function vacio(fecha: string, hora: string | null = null): Form {
@@ -160,6 +220,22 @@ function Editor() {
   const [guardando, setGuardando] = useState(false);
   const [ubicando, setUbicando] = useState<string | null>(null);
   const [otraLocalidad, setOtraLocalidad] = useState(false);
+  const [agendados, setAgendados] = useState<Trabajo[]>([]);
+
+  // Lo que ya está agendado en esas fechas, para avisar si el turno se superpone con otro.
+  const fechaDesde = f?.fechaDesde ?? "";
+  const fechaHasta = f?.fechaHasta ?? "";
+  useEffect(() => {
+    if (!ES_FECHA.test(fechaDesde) || !ES_FECHA.test(fechaHasta) || fechaHasta < fechaDesde) return;
+    let vigente = true;
+    adminApi<Trabajo[]>(`/trabajos?desde=${fechaDesde}&hasta=${fechaHasta}`)
+      .then((lista) => vigente && setAgendados(Array.isArray(lista) ? lista : []))
+      // Sin conexión no hay aviso; el trabajo se puede cargar igual.
+      .catch(() => vigente && setAgendados([]));
+    return () => {
+      vigente = false;
+    };
+  }, [fechaDesde, fechaHasta]);
 
   // Editar un trabajo existente.
   useEffect(() => {
@@ -295,8 +371,38 @@ function Editor() {
 
   const zonaNombre = zonas.find((z) => z.id === f.zonaId)?.nombre;
 
+  // ----- Turno: resumen, atajos y superposiciones -----
+  const hoy = hoyLocal();
+  const resumen = resumenTurno(f);
+  const duracion = duracionDe(f);
+  // Cambiar el día de inicio mueve también el fin (un trabajo de 2 días sigue durando 2 días).
+  const elegirDia = (dia: string) =>
+    setF((x) => {
+      if (!x) return x;
+      const largo = ES_FECHA.test(x.fechaDesde) && ES_FECHA.test(x.fechaHasta) ? Math.max(diasEntre(x.fechaDesde, x.fechaHasta), 0) : 0;
+      return { ...x, fechaDesde: dia, fechaHasta: sumarDias(dia, largo) };
+    });
+  // Cambiar la hora de inicio conserva la duración: no hay que corregir el fin a mano.
+  const elegirHoraDesde = (hora: string) =>
+    setF((x) => {
+      if (!x) return x;
+      const antes = duracionDe(x);
+      return { ...x, horaDesde: hora, horaHasta: ES_HORA.test(hora) && antes != null && antes > 0 ? sumarMinutos(hora, antes) : x.horaHasta };
+    });
+  const elegirDuracion = (minutos: number) =>
+    setF((x) => (x && ES_HORA.test(x.horaDesde) ? { ...x, fechaHasta: x.fechaDesde, horaHasta: sumarMinutos(x.horaDesde, minutos) } : x));
+
+  const otros = agendados.filter((t) => String(t.id) !== id && t.estado !== "cancelado");
+  const inicioMs = ES_FECHA.test(f.fechaDesde) && ES_HORA.test(f.horaDesde) ? Date.parse(aIso(f.fechaDesde, f.horaDesde)) : NaN;
+  const finMs = ES_FECHA.test(f.fechaHasta) && ES_HORA.test(f.horaHasta) ? Date.parse(aIso(f.fechaHasta, f.horaHasta)) : NaN;
+  const superpuestos = f.todoElDia
+    ? []
+    : otros.filter((t) => !t.todoElDia && Date.parse(t.inicio) < finMs && Date.parse(t.fin) > inicioMs);
+  const delDia = otros.filter((t) => !superpuestos.includes(t));
+  const cuandoEs = (t: Trabajo) => (t.todoElDia ? "Todo el día" : `${horaLocal(new Date(t.inicio))} a ${horaLocal(new Date(t.fin))}`);
+
   return (
-    <form onSubmit={guardar} className="max-w-2xl space-y-6 pb-8">
+    <form onSubmit={guardar} className="max-w-2xl space-y-6 md:pb-8">
       <div className="flex items-center justify-between gap-3">
         <button type="button" onClick={() => router.back()} className="ios-boton-texto -ml-3">
           ‹ Volver
@@ -426,6 +532,17 @@ function Editor() {
       </Seccion>
 
       <Seccion titulo="Cuándo">
+        <p role="status" className={`px-4 py-3 text-[17px] font-semibold ${resumen.error ? "text-[var(--ios-rojo)]" : ""}`}>
+          {resumen.texto}
+        </p>
+        <div className="ios-chips" role="group" aria-label="Días próximos">
+          {Array.from({ length: DIAS_RAPIDOS }, (_, i) => sumarDias(hoy, i)).map((d, i) => (
+            <button key={d} type="button" aria-pressed={d === f.fechaDesde} onClick={() => elegirDia(d)} className="ios-chip ios-chip-dia">
+              <small>{i === 0 ? "Hoy" : diaCorto.format(new Date(`${d}T12:00:00Z`)).replace(".", "")}</small>
+              <b>{Number(d.slice(8))}</b>
+            </button>
+          ))}
+        </div>
         <Interruptor activo={f.todoElDia} onChange={(v) => set("todoElDia", v)} etiqueta="Todo el día" descripcion="Para trabajos de uno o varios días completos" />
         {f.todoElDia ? (
           <div className="grid grid-cols-2">
@@ -455,7 +572,7 @@ function Editor() {
                 />
               </Campo>
               <Campo etiqueta="Hora">
-                <input className={claseInput} type="time" value={f.horaDesde} onChange={(e) => set("horaDesde", e.target.value)} required />
+                <input className={claseInput} type="time" value={f.horaDesde} onChange={(e) => elegirHoraDesde(e.target.value)} required />
               </Campo>
             </div>
             <div className="grid grid-cols-2">
@@ -465,6 +582,16 @@ function Editor() {
               <Campo etiqueta="Hora">
                 <input className={claseInput} type="time" value={f.horaHasta} onChange={(e) => set("horaHasta", e.target.value)} required />
               </Campo>
+            </div>
+            <div>
+              <span className="block text-[13px] ios-secundario px-4 pt-2.5">¿Cuánto dura?</span>
+              <div className="ios-chips" role="group" aria-label="Duración">
+                {DURACIONES.map((d) => (
+                  <button key={d.minutos} type="button" aria-pressed={duracion === d.minutos} onClick={() => elegirDuracion(d.minutos)} className="ios-chip">
+                    {d.nombre}
+                  </button>
+                ))}
+              </div>
             </div>
             <Campo etiqueta="Avisarme">
               <select className={claseInput} value={f.recordatorioMin ?? ""} onChange={(e) => set("recordatorioMin", e.target.value ? Number(e.target.value) : null)}>
@@ -476,6 +603,33 @@ function Editor() {
               </select>
             </Campo>
           </>
+        )}
+        {superpuestos.length > 0 && (
+          <div role="alert" className="px-4 py-3 text-[15px] bg-red-50 text-[var(--ios-rojo)]">
+            <strong className="block">Se superpone con otro trabajo</strong>
+            <ul className="mt-1 space-y-0.5">
+              {superpuestos.map((t) => (
+                <li key={t.id}>
+                  {cuandoEs(t)} · {t.titulo} ({t.clienteNombre})
+                </li>
+              ))}
+            </ul>
+            <span className="block mt-1 text-[13px]">Se puede guardar igual.</span>
+          </div>
+        )}
+        {delDia.length > 0 && (
+          <div className="px-4 py-3 text-[15px]">
+            <span className="block text-[13px] ios-secundario mb-1">Ya agendado en esas fechas</span>
+            <ul className="space-y-0.5">
+              {delDia.slice(0, 5).map((t) => (
+                <li key={t.id} className="flex gap-2">
+                  <span className="shrink-0 tabular-nums ios-secundario">{cuandoEs(t)}</span>
+                  <span className="truncate">{t.titulo}</span>
+                </li>
+              ))}
+            </ul>
+            {delDia.length > 5 && <span className="block mt-1 text-[13px] ios-secundario">y {delDia.length - 5} más</span>}
+          </div>
         )}
       </Seccion>
 
@@ -504,9 +658,11 @@ function Editor() {
         </div>
       </section>
 
-      <Boton type="submit" disabled={guardando} className="w-full">
-        {guardando ? "Guardando..." : "Guardar"}
-      </Boton>
+      <div className="ios-barra-guardar">
+        <Boton type="submit" disabled={guardando} className="w-full">
+          {guardando ? "Guardando..." : id ? "Guardar cambios" : "Agendar trabajo"}
+        </Boton>
+      </div>
     </form>
   );
 }

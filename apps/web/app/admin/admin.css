@@ -304,3 +304,274 @@
     border-radius: 999px;
   }
 }
+
+/* ---------- Se siente como una app, no como una página ---------- */
+
+/* Sin "rebote" de página ni fondo blanco al tirar; el color acompaña al modo claro u oscuro. */
+html:has(.admin-ios) {
+  overscroll-behavior-y: none;
+  background: #f2f2f7;
+}
+@media (prefers-color-scheme: dark) {
+  html:has(.admin-ios) { background: #000000; }
+}
+
+.admin-ios {
+  --ios-presionado: #e5e5ea;
+  touch-action: manipulation; /* sin la demora del doble toque */
+}
+@media (prefers-color-scheme: dark) {
+  .admin-ios { --ios-presionado: #2c2c2e; }
+}
+
+/* Los controles no se "seleccionan" como texto ni abren el menú de mantener apretado. */
+.admin-ios :is(button, a, label, summary, [role="radio"]) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Fecha y hora en iPhone: sin esto el campo se sale de su columna y queda centrado. */
+.admin-ios input[type="date"],
+.admin-ios input[type="time"] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+  min-height: 44px;
+  text-align: left;
+}
+.admin-ios input::-webkit-date-and-time-value { text-align: left; }
+
+@layer components {
+  /* Respuesta al toque */
+  .ios-boton,
+  .ios-boton-texto {
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  .ios-boton:active { transform: scale(0.97); }
+  .ios-boton-texto:active { opacity: 0.5; }
+  :is(button, a).ios-fila,
+  a.ios-card {
+    transition: background-color 0.12s ease;
+  }
+  :is(button, a).ios-fila:active,
+  a.ios-card:active {
+    background: var(--ios-presionado);
+  }
+
+  .ios-tab { transition: color 0.15s ease; }
+  .ios-tab svg { transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ios-tab:active svg { transform: scale(0.86); }
+  .ios-tab[aria-current="page"] { font-weight: 600; }
+  .ios-tab[aria-current="page"] svg { stroke-width: 2.3; }
+
+  /* Cada pantalla aparece suave (solo opacidad: no mueve los elementos fijos). */
+  .ios-pantalla { animation: ios-aparecer 0.2s ease-out; }
+  @keyframes ios-aparecer {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Carga: bloques con brillo en lugar del texto "Cargando...". */
+  .ios-esqueleto {
+    border-radius: 12px;
+    background: linear-gradient(90deg, var(--ios-tarjeta) 25%, var(--ios-presionado) 37%, var(--ios-tarjeta) 63%);
+    background-size: 400% 100%;
+    animation: ios-brillo 1.4s ease infinite;
+  }
+  @keyframes ios-brillo {
+    from { background-position: 100% 50%; }
+    to { background-position: 0 50%; }
+  }
+
+  /* Pantalla de inicio mientras se verifica la sesión. */
+  .ios-inicio {
+    min-height: 100dvh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 18px;
+  }
+  .ios-girar {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    border: 2.5px solid var(--ios-separador);
+    border-top-color: var(--ios-acento);
+    animation: ios-giro 0.8s linear infinite;
+  }
+  @keyframes ios-giro {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Botón flotante "+" (celular). En la computadora vuelve a ser un botón común. */
+  .ios-fab {
+    position: fixed;
+    right: 16px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+    z-index: 35;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border-radius: 999px;
+    font-size: 30px;
+    line-height: 1;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  }
+  @media (min-width: 768px) {
+    .ios-fab {
+      position: static;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      font-size: 24px;
+      box-shadow: none;
+    }
+  }
+
+  /* Barra de "Guardar" siempre a mano sobre las pestañas (celular). */
+  .ios-barra-guardar {
+    position: sticky;
+    bottom: calc(50px + env(safe-area-inset-bottom));
+    z-index: 20;
+    margin: 0 -16px;
+    padding: 10px 16px;
+    background: var(--ios-barra);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-top: 0.5px solid var(--ios-separador);
+  }
+  @media (min-width: 768px) {
+    .ios-barra-guardar {
+      position: static;
+      margin: 0;
+      padding: 0;
+      background: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: 0;
+    }
+  }
+
+  /* Opciones rápidas: fila que se desliza con el dedo. */
+  .ios-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .ios-chips::-webkit-scrollbar { display: none; }
+  .ios-chip {
+    flex: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--ios-relleno);
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+  }
+  .ios-chip:active { transform: scale(0.95); }
+  .ios-chip[aria-pressed="true"] {
+    background: var(--ios-acento);
+    color: var(--ios-acento-texto);
+    font-weight: 600;
+  }
+  .ios-chip-dia {
+    width: 54px;
+    min-height: 60px;
+    padding: 0;
+    border-radius: 14px;
+    gap: 1px;
+  }
+  .ios-chip-dia small {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    opacity: 0.75;
+  }
+  .ios-chip-dia b {
+    font-size: 19px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Calendario: toque, cambio de mes y tira de la semana. */
+  .ios-deslizable { touch-action: pan-y; }
+  .ios-dia { transition: background-color 0.12s ease; }
+  .ios-dia:active { background: var(--ios-presionado); }
+  .ios-dia-numero {
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .ios-mes-sig { animation: ios-mes-sig 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ios-mes-ant { animation: ios-mes-ant 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes ios-mes-sig {
+    from { transform: translateX(28px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes ios-mes-ant {
+    from { transform: translateX(-28px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .ios-tira {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 6px 4px;
+  }
+  .ios-tira .ios-dia { min-height: 62px; padding-top: 4px; gap: 2px; }
+  .ios-tira small {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--ios-texto-2);
+  }
+  .ios-dia[aria-pressed="true"] .ios-dia-numero {
+    background: var(--ios-texto);
+    color: var(--ios-fondo);
+  }
+  .ios-dia-hoy[aria-pressed="true"] .ios-dia-numero {
+    background: var(--ios-acento);
+    color: var(--ios-acento-texto);
+  }
+  .ios-ahora {
+    position: absolute;
+    left: 52px;
+    right: 12px;
+    height: 0;
+    border-top: 2px solid var(--ios-rojo);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .ios-ahora::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: -5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--ios-rojo);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ios-pantalla,
+    .ios-mes-sig,
+    .ios-mes-ant,
+    .ios-esqueleto { animation: none; }
+    .ios-boton:active,
+    .ios-chip:active { transform: none; }
+  }
+}
+
+/* Agenda en el celular: lugar para que el botón flotante no tape la última fila. */
+@media (max-width: 767px) {
+  .admin-ios .ios-con-fab { padding-bottom: 72px; }
+}

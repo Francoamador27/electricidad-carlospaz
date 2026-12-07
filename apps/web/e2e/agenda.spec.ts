@@ -260,3 +260,34 @@ test("agenda: tocar un día libre o una hora abre el formulario con esa fecha y 
   await expect(page.getByLabel("Hora").first()).toHaveValue("15:30");
   await expect(page.getByLabel("Hora").nth(1)).toHaveValue("17:30");
 });
+
+test("agenda: el turno se arma con atajos y avisa si se superpone con otro", async ({ page }) => {
+  await simular(page);
+  await page.goto(`/admin/agenda/editar?fecha=${HOY}&hora=15:00`);
+  const cuando = page.getByRole("region", { name: "Cuándo" });
+  await expect(cuando.getByRole("status")).toHaveText("Hoy · 15:00 a 17:00 · 2 h");
+
+  // La duración mueve la hora de fin; cambiar el inicio la conserva.
+  await cuando.getByRole("button", { name: "1 h", exact: true }).click();
+  await expect(page.getByLabel("Hora").nth(1)).toHaveValue("16:00");
+  await page.getByLabel("Hora").first().fill("10:30");
+  await expect(page.getByLabel("Hora").nth(1)).toHaveValue("11:30");
+
+  // 10:30 a 11:30 pisa el trabajo de 9 a 11: avisa, pero deja guardar.
+  await expect(cuando.getByRole("alert")).toContainText("09:00 a 11:00 · Cambio de tablero (Juan Pérez)");
+
+  // Elegir otro día desde la tira de días próximos.
+  await cuando.getByRole("group", { name: "Días próximos" }).getByRole("button").nth(1).click();
+  await expect(page.getByLabel("Empieza")).toHaveValue(sumarDias(HOY, 1));
+  await expect(page.getByLabel("Termina", { exact: true })).toHaveValue(sumarDias(HOY, 1));
+  await expect(cuando.getByRole("status")).toHaveText("Mañana · 10:30 a 11:30 · 1 h");
+});
+
+test("agenda: la vista Día tiene la tira de la semana para cambiar de día", async ({ page }) => {
+  await simular(page);
+  await page.goto("/admin/agenda");
+  await page.getByRole("radio", { name: "Día" }).click();
+  const tira = page.getByRole("group", { name: "Días de la semana" });
+  await expect(tira.getByRole("button")).toHaveCount(7);
+  await expect(tira.getByRole("button", { name: /^Hoy, 1 trabajo$/ })).toHaveAttribute("aria-pressed", "true");
+});

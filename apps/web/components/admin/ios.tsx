@@ -23,7 +23,7 @@ export function Segmentado<T extends string>({
           role="radio"
           aria-checked={o.valor === valor}
           onClick={() => onChange(o.valor)}
-          className={`flex-1 rounded-[7px] px-2 py-1.5 transition-colors ${
+          className={`flex-1 min-h-9 rounded-[7px] px-2 py-1.5 transition-all duration-200 active:opacity-60 ${
             o.valor === valor ? "bg-[var(--ios-tarjeta)] shadow-sm" : "ios-secundario"
           }`}
         >
