@@ -144,7 +144,7 @@ export default function CertificadoPage() {
           </div>
           <p className="text-slate-500 text-sm text-center mt-6">
             Cada distribuidora define los requisitos de sus trámites. Si no sabés si lo necesitás,
-            consultame y te ayudo a averiguarlo.
+            consultanos y te ayudamos a averiguarlo.
           </p>
         </div>
       </section>

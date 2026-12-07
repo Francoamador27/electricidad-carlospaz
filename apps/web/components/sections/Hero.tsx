@@ -40,7 +40,7 @@ export default function Hero() {
 
           <p className="text-muted text-base md:text-lg leading-relaxed mb-6 max-w-[560px]">
             Para casas y comercios. Arreglos, tableros e instalaciones eléctricas, y la instalación de
-            tu aire acondicionado con su línea propia. Respondo en el día por WhatsApp.
+            tu aire acondicionado con su línea propia. Respondemos en el día por WhatsApp.
           </p>
 
           <BotonesContacto mensaje={MENSAJE_WHATSAPP} className="mb-8" />
@@ -63,7 +63,7 @@ export default function Hero() {
             sizes="(min-width: 1024px) 420px, 56px"
             className="w-14 h-14 shrink-0 rounded-full text-xl lg:w-full lg:h-auto lg:aspect-[4/5] lg:rounded lg:text-8xl" />
           <p className="text-sm text-muted lg:mt-3">
-            <strong className="text-white">Soy Franco.</strong> Te atiendo yo, de la consulta al trabajo terminado.
+            <strong className="text-white">Soy Franco.</strong> Con mi equipo te acompañamos de la consulta al trabajo terminado.
           </p>
         </div>
       </div>

@@ -5,21 +5,21 @@ import { LINK_TELEFONO, NEGOCIO } from "@voltis/shared/negocio";
 const steps = [
   {
     number: "01",
-    title: "Escribime",
+    title: "Escribinos",
     description:
-      "Mandame un WhatsApp o llamame. Te respondo en el día y te paso el presupuesto sin cargo.",
+      "Mandanos un WhatsApp o llamanos. Te respondemos en el día y te pasamos el presupuesto sin cargo.",
   },
   {
     number: "02",
     title: "Coordinamos",
     description:
-      "Arreglamos día y horario. Antes de empezar sabés qué voy a hacer y cuánto sale.",
+      "Arreglamos día y horario. Antes de empezar sabés qué vamos a hacer y cuánto sale.",
   },
   {
     number: "03",
-    title: "Hago el trabajo",
+    title: "Hacemos el trabajo",
     description:
-      "Lo dejo prolijo y funcionando, y te entrego la garantía por escrito.",
+      "Lo dejamos prolijo y funcionando, y te entregamos la garantía por escrito.",
   },
 ];
 
@@ -29,7 +29,7 @@ export default function Process() {
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <AnimateIn className="mb-14">
           <span className="font-display text-copper-dark text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
-            Cómo trabajo
+            Cómo trabajamos
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
             Simple y sin vueltas.

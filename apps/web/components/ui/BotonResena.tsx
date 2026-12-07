@@ -10,7 +10,7 @@ export default function BotonResena({ className = "" }: { className?: string }) 
       rel="noopener noreferrer"
       className={`inline-flex items-center gap-2 border border-copper text-copper hover:bg-copper hover:text-white font-semibold text-sm px-4 py-2 rounded-sm transition-colors ${className}`}
     >
-      ★ Dejame tu reseña en Google
+      ★ Dejanos tu reseña en Google
     </a>
   );
 }

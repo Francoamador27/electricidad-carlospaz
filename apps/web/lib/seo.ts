@@ -66,6 +66,8 @@ export function metaPagina({
       description: descripcion,
       images: [imagen.url],
     },
-    robots: noIndexar ? { index: false } : undefined,
+    // Solo se define para no indexar: una clave `robots: undefined` pisaría la del layout
+    // (index, follow, max-image-preview: large) y la página saldría sin esa etiqueta.
+    ...(noIndexar ? { robots: { index: false } } : {}),
   };
 }

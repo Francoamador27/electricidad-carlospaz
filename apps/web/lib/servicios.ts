@@ -23,110 +23,110 @@ export const CERTIFICADO_GESTION =
   "Gestionamos el certificado de instalación apta a través de un electricista matriculado";
 
 const ZONA: Pregunta = {
-  q: "¿Hasta dónde vas?",
-  a: "Trabajo en Carlos Paz y todo el Valle de Punilla: San Antonio de Arredondo, Icho Cruz, Cabalango, Tanti, Bialet Massé, Cosquín, Valle Hermoso, La Falda, La Cumbre y alrededores.",
+  q: "¿Hasta dónde van?",
+  a: "Trabajamos en Carlos Paz y todo el Valle de Punilla: San Antonio de Arredondo, Icho Cruz, Cabalango, Tanti, Bialet Massé, Cosquín, Valle Hermoso, La Falda, La Cumbre y alrededores.",
 };
 
 const GARANTIA: Pregunta = {
   q: "¿El trabajo tiene garantía?",
-  a: "Sí, te dejo la garantía por escrito. Si aparece un problema vinculado a lo que hice, vuelvo a solucionarlo sin costo.",
+  a: "Sí, te dejamos la garantía por escrito. Si aparece un problema vinculado a lo que hicimos, volvemos a solucionarlo sin costo.",
 };
 
 export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
   "reparaciones-electricas": {
     titulo: "Arreglos y fallas eléctricas en Carlos Paz",
     descripcion:
-      "¿Saltan las térmicas, un enchufe no anda o se cortó la luz en parte de la casa o el local? Busco la falla y la arreglo. Respondo en el día por WhatsApp.",
+      "¿Saltan las térmicas, un enchufe no anda o se cortó la luz en parte de la casa o el local? Buscamos la falla y la arreglamos. Respondemos en el día por WhatsApp.",
     etiqueta: "Arreglos y fallas",
     h1: "Arreglos y fallas eléctricas en Carlos Paz",
     intro:
-      "Saltan las térmicas, un enchufe dejó de andar o se cortó la luz en una parte de la casa o del local. Contame qué pasa y lo vemos.",
+      "Saltan las térmicas, un enchufe dejó de andar o se cortó la luz en una parte de la casa o del local. Contanos qué pasa y lo vemos.",
     incluye: [
       "Búsqueda de la falla hasta encontrar la causa",
       "Térmicas y disyuntores que saltan",
       "Enchufes, llaves y tomas que no andan o están quemados",
       "Cortes parciales y cortocircuitos",
     ],
-    detalleTitulo: "Lo que me consultan más seguido",
+    detalleTitulo: "Lo que nos consultan más seguido",
     detalle: [
       {
         titulo: "Salta la térmica al prender un equipo",
-        texto: "Puede ser un circuito sobrecargado o una térmica gastada. Reviso la carga y dejo la protección que corresponde.",
+        texto: "Puede ser un circuito sobrecargado o una térmica gastada. Revisamos la carga y dejamos la protección que corresponde.",
       },
       {
         titulo: "Un enchufe chispeó y dejó de andar",
-        texto: "Suele ser un contacto flojo o una sobrecarga. No lo sigas usando: lo cambio y reviso el resto del ramal.",
+        texto: "Suele ser un contacto flojo o una sobrecarga. No lo sigas usando: lo cambiamos y revisamos el resto del ramal.",
       },
       {
         titulo: "Se fue la luz en una parte de la casa",
-        texto: "Busco qué circuito quedó afectado y dónde está el corte, para que no se repita.",
+        texto: "Buscamos qué circuito quedó afectado y dónde está el corte, para que no se repita.",
       },
       {
         titulo: "Olor a quemado cerca del tablero",
-        texto: "Bajá la llave general y escribime. Hay que revisar antes de volver a dar tensión.",
+        texto: "Bajá la llave general y escribinos. Hay que revisar antes de volver a dar tensión.",
       },
     ],
     faq: [
       {
         q: "¿Qué hago si salta el disyuntor y no sube?",
-        a: "Desenchufá todo lo del circuito y probá una vez. Si vuelve a saltar, o ves que está dañado o caliente, no insistas y escribime.",
+        a: "Desenchufá todo lo del circuito y probá una vez. Si vuelve a saltar, o ves que está dañado o caliente, no insistas y escribinos.",
       },
       {
         q: "¿Por qué salta el diferencial cuando llueve?",
         a: "Lo más común es humedad en alguna caja, enchufe exterior o luminaria, que genera una fuga. Hay que encontrar el punto y resolverlo.",
       },
       {
-        q: "¿Lo arreglás en la primera visita?",
-        a: `Muchas fallas sí, pero depende de lo que encuentre. Trabajo ${NEGOCIO.horarioTexto}.`,
+        q: "¿Lo arreglan en la primera visita?",
+        a: `Muchas fallas sí, pero depende de lo que encontremos. Trabajamos ${NEGOCIO.horarioTexto}.`,
       },
       GARANTIA,
       ZONA,
     ],
-    cierre: "Mandame una foto o contame qué está pasando y te respondo en el día.",
+    cierre: "Mandanos una foto o contanos qué está pasando y te respondemos en el día.",
   },
 
   "agregados-electricos": {
     titulo: "Agregar tomacorrientes, bocas de luz y ventiladores en Carlos Paz",
     descripcion:
-      "Agrego tomacorrientes, bocas de luz y ventiladores de techo en casas y comercios de Carlos Paz. Trabajo prolijo y con garantía escrita. Presupuesto sin cargo.",
+      "Agregamos tomacorrientes, bocas de luz y ventiladores de techo en casas y comercios de Carlos Paz. Trabajo prolijo y con garantía escrita. Presupuesto sin cargo.",
     etiqueta: "Agregados",
     h1: "Agregar tomacorrientes, bocas de luz y ventiladores en Carlos Paz",
     intro:
-      "Te falta un enchufe, querés una luz nueva o colgar un ventilador. Lo agrego sobre la instalación que ya tenés, prolijo y sin romper de más.",
+      "Te falta un enchufe, querés una luz nueva o colgar un ventilador. Lo agregamos sobre la instalación que ya tenés, prolijo y sin romper de más.",
     incluye: [
       "Tomacorrientes nuevos donde los necesites",
       "Bocas de luz y llaves de encendido",
       "Instalación de ventiladores de techo",
       "Revisión del circuito para que soporte lo que sumás",
     ],
-    detalleTitulo: "Cómo lo resuelvo",
+    detalleTitulo: "Cómo lo resolvemos",
     detalle: [
       {
         titulo: "Tomacorrientes",
-        texto: "Para la cocina, el escritorio, el aire o donde hoy tengas zapatillas. Veo de qué circuito conviene tomarlo.",
+        texto: "Para la cocina, el escritorio, el aire o donde hoy tengas zapatillas. Vemos de qué circuito conviene tomarlo.",
       },
       {
         titulo: "Bocas de luz",
-        texto: "Sumo puntos de luz en ambientes, galerías o el patio, con su llave donde te quede cómoda.",
+        texto: "Sumamos puntos de luz en ambientes, galerías o el patio, con su llave donde te quede cómoda.",
       },
       {
         titulo: "Ventiladores de techo",
-        texto: "Lo fijo firme, lo conecto y te dejo la llave o el control funcionando.",
+        texto: "Lo fijamos firme, lo conectamos y te dejamos la llave o el control funcionando.",
       },
     ],
     faq: [
       {
         q: "¿Hay que romper la pared?",
-        a: "Depende de por dónde se pueda pasar el cable. Si no querés romper, también se puede hacer con cablecanal. Te lo digo antes de empezar.",
+        a: "Depende de por dónde se pueda pasar el cable. Si no querés romper, también se puede hacer con cablecanal. Te lo decimos antes de empezar.",
       },
       {
-        q: "¿Me pasás el precio por WhatsApp?",
-        a: "Sí. Mandame qué querés agregar y una foto del lugar, y te paso el presupuesto sin cargo.",
+        q: "¿Me pasan el precio por WhatsApp?",
+        a: "Sí. Mandanos qué querés agregar y una foto del lugar, y te pasamos el presupuesto sin cargo.",
       },
       GARANTIA,
       ZONA,
     ],
-    cierre: "Decime qué querés agregar y dónde, y te paso el presupuesto sin cargo.",
+    cierre: "Decinos qué querés agregar y dónde, y te pasamos el presupuesto sin cargo.",
   },
 
   "tableros-electricos": {
@@ -136,7 +136,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
     etiqueta: "Tableros eléctricos",
     h1: "Tableros eléctricos en Carlos Paz",
     intro:
-      "Si tu tablero tiene fusibles, no tiene disyuntor o le salta seguido, conviene actualizarlo. Te digo qué hace falta y qué no.",
+      "Si tu tablero tiene fusibles, no tiene disyuntor o le salta seguido, conviene actualizarlo. Te decimos qué hace falta y qué no.",
     incluye: [
       "Actualización de tableros viejos o con fusibles",
       "Colocación de disyuntor diferencial",
@@ -169,7 +169,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       },
       {
         q: "¿Cuánto tarda cambiar un tablero?",
-        a: "Una actualización común suele hacerse en un día. Te confirmo el tiempo con el presupuesto.",
+        a: "Una actualización común suele hacerse en un día. Te confirmamos el tiempo con el presupuesto.",
       },
       {
         q: "¿Puedo cambiar yo un fusible?",
@@ -178,7 +178,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       GARANTIA,
       ZONA,
     ],
-    cierre: "Mandame una foto de tu tablero y te digo qué conviene hacer.",
+    cierre: "Mandanos una foto de tu tablero y te decimos qué conviene hacer.",
   },
 
   "locales-comerciales": {
@@ -188,18 +188,18 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
     etiqueta: "Locales comerciales",
     h1: "Instalación eléctrica para locales comerciales en Carlos Paz",
     intro:
-      "Dejo la electricidad de tu local en condiciones para abrir o para seguir trabajando, coordinando los horarios para que no tengas que cerrar.",
+      "Dejamos la electricidad de tu local en condiciones para abrir o para seguir trabajando, coordinando los horarios para que no tengas que cerrar.",
     incluye: [
       "Adecuación eléctrica del local",
       "Iluminación del salón y la vidriera",
       "Tablero con sus protecciones",
       "Certificado para la habilitación municipal",
     ],
-    detalleTitulo: "Cómo trabajo en un local",
+    detalleTitulo: "Cómo trabajamos en un local",
     detalle: [
       {
-        titulo: "Veo lo que tenés",
-        texto: "Reviso la instalación y te digo qué hay que cambiar y qué puede quedar.",
+        titulo: "Vemos lo que tenés",
+        texto: "Revisamos la instalación y te decimos qué hay que cambiar y qué puede quedar.",
       },
       {
         titulo: "Coordinamos horarios",
@@ -216,13 +216,13 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
         a: `Depende del municipio y del rubro, así que conviene confirmarlo en la municipalidad. ${CERTIFICADO_GESTION}.`,
       },
       {
-        q: "¿Tengo que cerrar mientras trabajás?",
+        q: "¿Tengo que cerrar mientras trabajan?",
         a: "La idea es que no. Coordinamos los horarios y las etapas según cómo funcione tu local.",
       },
       GARANTIA,
       ZONA,
     ],
-    cierre: "Contame qué local tenés y qué te están pidiendo, y lo vemos.",
+    cierre: "Contanos qué local tenés y qué te están pidiendo, y lo vemos.",
   },
 
   "instalaciones-domiciliarias": {
@@ -231,22 +231,22 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       "Instalación eléctrica completa para obra nueva o reforma en Carlos Paz y Punilla: cañerías, cableado, tablero y puesta a tierra. Con garantía escrita.",
     etiqueta: "Instalación completa",
     h1: "Instalación eléctrica completa en Carlos Paz",
-    intro: "Para obra nueva o reforma: hago toda la instalación, desde las cañerías hasta el tablero.",
+    intro: "Para obra nueva o reforma: hacemos toda la instalación, desde las cañerías hasta el tablero.",
     incluye: [
       "Cañerías y cajas en obra",
       "Cableado, tomas, llaves y bocas de luz",
       "Tablero con térmicas y disyuntor diferencial",
       "Puesta a tierra",
     ],
-    detalleTitulo: "Cómo la encaro",
+    detalleTitulo: "Cómo la encaramos",
     detalle: [
       {
         titulo: "Obra nueva",
-        texto: "Coordino con la obra para pasar cañerías antes del revoque y cablear al final.",
+        texto: "Coordinamos con la obra para pasar cañerías antes del revoque y cablear al final.",
       },
       {
         titulo: "Reforma o ampliación",
-        texto: "Veo qué se puede aprovechar y qué conviene cambiar de la instalación vieja.",
+        texto: "Vemos qué se puede aprovechar y qué conviene cambiar de la instalación vieja.",
       },
       {
         titulo: "El certificado",
@@ -260,7 +260,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       },
       {
         q: "¿Cuánto tarda?",
-        a: "Depende del tamaño y del avance de la obra. Te paso los tiempos junto con el presupuesto.",
+        a: "Depende del tamaño y del avance de la obra. Te pasamos los tiempos junto con el presupuesto.",
       },
       {
         q: "¿Para qué sirve la puesta a tierra?",
@@ -269,29 +269,29 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       GARANTIA,
       ZONA,
     ],
-    cierre: "Pasame el plano o contame cómo es la obra y te armo el presupuesto.",
+    cierre: "Pasanos el plano o contanos cómo es la obra y te armamos el presupuesto.",
   },
 
   // Página propia en /aire-acondicionado (app/(sitio)/aire-acondicionado), no usa /servicios/<slug>.
   "instalacion-aire-acondicionado": {
     titulo: "Instalación de aire acondicionado en Carlos Paz",
     descripcion:
-      "Instalo tu aire acondicionado split en Carlos Paz y Punilla. Soy electricista: te dejo también la línea y la térmica propias del equipo. Con garantía escrita.",
+      "Instalamos tu aire acondicionado split en Carlos Paz y Punilla. Somos electricistas: te dejamos también la línea y la térmica propias del equipo. Con garantía escrita.",
     etiqueta: "Aire acondicionado",
     h1: "Instalación de aire acondicionado en Carlos Paz",
     intro:
-      "Instalo tu split en casa o en tu local y, como soy electricista, también te dejo la línea eléctrica y la térmica que el equipo necesita. Todo en una sola visita.",
+      "Instalamos tu split en casa o en tu local y, como somos electricistas, también te dejamos la línea eléctrica y la térmica que el equipo necesita. Todo en una sola visita.",
     incluye: [
       "Colocación de la unidad interior y la exterior",
       "Cañerías de cobre aisladas, desagüe y cableado entre unidades",
       "Vacío del circuito y prueba de funcionamiento",
       "Línea eléctrica y térmica propias para el equipo, si hacen falta",
     ],
-    detalleTitulo: "Qué instalo",
+    detalleTitulo: "Qué instalamos",
     detalle: [
       {
         titulo: "Split frío/calor",
-        texto: "El más común en casas y departamentos. Lo dejo fijado, conectado y probado en frío y en calor.",
+        texto: "El más común en casas y departamentos. Lo dejamos fijado, conectado y probado en frío y en calor.",
       },
       {
         titulo: "Split inverter",
@@ -299,81 +299,81 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       },
       {
         titulo: "Preinstalación en obra",
-        texto: "Si estás construyendo o reformando, dejo las cañerías, el desagüe y la línea eléctrica embutidos antes del revoque.",
+        texto: "Si estás construyendo o reformando, dejamos las cañerías, el desagüe y la línea eléctrica embutidos antes del revoque.",
       },
       {
         titulo: "Traslado de un equipo",
-        texto: "Si te mudás o querés cambiarlo de ambiente, lo desinstalo y lo vuelvo a colocar en el lugar nuevo.",
+        texto: "Si te mudás o querés cambiarlo de ambiente, lo desinstalamos y lo volvemos a colocar en el lugar nuevo.",
       },
     ],
     faq: [
       {
         q: "¿El aire necesita una línea eléctrica propia?",
-        a: "Es lo recomendable: un circuito y una térmica solo para el equipo evitan que salte la luz y que se recalienten los cables. Reviso tu tablero y te digo si hace falta agregarla.",
+        a: "Es lo recomendable: un circuito y una térmica solo para el equipo evitan que salte la luz y que se recalienten los cables. Revisamos tu tablero y te decimos si hace falta agregarla.",
       },
       {
-        q: "¿Qué tengo que mandarte para el presupuesto?",
-        a: "El modelo o las frigorías del equipo, una foto de la pared donde iría la unidad interior y otra de donde quedaría la exterior. Con eso te paso el presupuesto sin cargo.",
+        q: "¿Qué tengo que mandarles para el presupuesto?",
+        a: "El modelo o las frigorías del equipo, una foto de la pared donde iría la unidad interior y otra de donde quedaría la exterior. Con eso te pasamos el presupuesto sin cargo.",
       },
       {
         q: "¿Cuánto tarda la instalación?",
-        a: "Una instalación estándar de un split suele resolverse en una jornada. Si hay que agregar la línea eléctrica o las unidades quedan lejos entre sí, te confirmo el tiempo con el presupuesto.",
+        a: "Una instalación estándar de un split suele resolverse en una jornada. Si hay que agregar la línea eléctrica o las unidades quedan lejos entre sí, te confirmamos el tiempo con el presupuesto.",
       },
       {
         q: "¿Qué pasa si las unidades quedan lejos una de la otra?",
-        a: "Se puede, pero hace falta más cañería y más cableado, y eso cambia el presupuesto. Decime la distancia aproximada y lo calculo.",
+        a: "Se puede, pero hace falta más cañería y más cableado, y eso cambia el presupuesto. Decinos la distancia aproximada y lo calculamos.",
       },
       {
         q: "¿Tengo que comprar yo el equipo?",
-        a: "Como te quede más cómodo. Si todavía no lo compraste, contame el ambiente y te digo qué capacidad conviene antes de que gastes.",
+        a: "Como te quede más cómodo. Si todavía no lo compraste, contanos el ambiente y te decimos qué capacidad conviene antes de que gastes.",
       },
       GARANTIA,
       ZONA,
     ],
-    cierre: "Mandame el modelo del equipo y una foto del lugar, y te paso el presupuesto sin cargo.",
+    cierre: "Mandanos el modelo del equipo y una foto del lugar, y te pasamos el presupuesto sin cargo.",
   },
 
   "instalacion-ventilador-de-techo": {
     titulo: "Instalación de ventilador de techo en Carlos Paz",
     descripcion:
-      "Instalo tu ventilador de techo en Carlos Paz y Punilla: fijación firme, conexión y llave o control funcionando. Respondo en el día por WhatsApp.",
+      "Instalamos tu ventilador de techo en Carlos Paz y Punilla: fijación firme, conexión y llave o control funcionando. Respondemos en el día por WhatsApp.",
     etiqueta: "Ventiladores de techo",
     h1: "Instalación de ventilador de techo en Carlos Paz",
-    intro: "Te lo dejo colgado, firme y andando, en casa o en tu local. Decime cuántos son y en qué ambientes.",
+    intro: "Te lo dejamos colgado, firme y andando, en casa o en tu local. Decinos cuántos son y en qué ambientes.",
     incluye: [
       "Fijación firme al techo",
       "Armado y conexión del ventilador",
       "Llave o control funcionando",
       "Boca de luz nueva, si no hay una en el lugar",
     ],
-    detalleTitulo: "Antes de escribirme",
+    detalleTitulo: "Antes de escribirnos",
     detalle: [
       {
         titulo: "Si ya hay boca de luz",
-        texto: "Normalmente se aprovecha. Reviso que soporte el peso y que la conexión esté bien.",
+        texto: "Normalmente se aprovecha. Revisamos que soporte el peso y que la conexión esté bien.",
       },
       {
         titulo: "Si no hay boca",
-        texto: "La agrego y te digo por dónde conviene pasar el cable.",
+        texto: "La agregamos y te decimos por dónde conviene pasar el cable.",
       },
       {
-        titulo: "Mandame una foto",
-        texto: "Con una foto del techo y el modelo te paso el presupuesto sin cargo.",
+        titulo: "Mandanos una foto",
+        texto: "Con una foto del techo y el modelo te pasamos el presupuesto sin cargo.",
       },
     ],
     faq: [
       {
         q: "¿Puedo cambiar una lámpara por un ventilador?",
-        a: "En general sí, si la boca de luz permite fijarlo firme. Lo reviso antes de colgarlo.",
+        a: "En general sí, si la boca de luz permite fijarlo firme. Lo revisamos antes de colgarlo.",
       },
       {
         q: "¿Tengo que comprar yo el ventilador?",
-        a: "Como te quede más cómodo. Si no lo compraste, te digo qué tener en cuenta según el ambiente.",
+        a: "Como te quede más cómodo. Si no lo compraste, te decimos qué tener en cuenta según el ambiente.",
       },
       GARANTIA,
       ZONA,
     ],
-    cierre: "Decime cuántos ventiladores son y te paso el presupuesto sin cargo.",
+    cierre: "Decinos cuántos ventiladores son y te pasamos el presupuesto sin cargo.",
   },
 
   "mantenimiento-electricidad": {
@@ -382,7 +382,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       "Revisión de la instalación eléctrica de tu casa o comercio en Carlos Paz y Punilla: tablero, conexiones y puesta a tierra. Presupuesto sin cargo.",
     etiqueta: "Mantenimiento",
     h1: "Revisión y mantenimiento eléctrico en Carlos Paz",
-    intro: "Reviso tu instalación para encontrar los problemas antes de que te dejen sin luz.",
+    intro: "Revisamos tu instalación para encontrar los problemas antes de que te dejen sin luz.",
     incluye: [
       "Revisión del tablero y las protecciones",
       "Control de conexiones y tomas",
@@ -408,7 +408,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       GARANTIA,
       ZONA,
     ],
-    cierre: "Contame qué querés revisar y coordinamos.",
+    cierre: "Contanos qué querés revisar y coordinamos.",
   },
 
   "iluminacion-automatizacion": {
@@ -443,7 +443,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       GARANTIA,
       ZONA,
     ],
-    cierre: "Contame qué querés iluminar y lo vemos.",
+    cierre: "Contanos qué querés iluminar y lo vemos.",
   },
 
   "camaras-de-seguridad": {
@@ -473,7 +473,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
     faq: [
       {
         q: "¿Puedo ver las cámaras desde el celular?",
-        a: "Sí, siempre que la propiedad tenga conexión a internet. Te dejo la app configurada.",
+        a: "Sí, siempre que la propiedad tenga conexión a internet. Te dejamos la app configurada.",
       },
       {
         q: "¿Cuántas cámaras necesito?",
@@ -482,6 +482,6 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       GARANTIA,
       ZONA,
     ],
-    cierre: "Contame qué querés cubrir y te paso el presupuesto sin cargo.",
+    cierre: "Contanos qué querés cubrir y te pasamos el presupuesto sin cargo.",
   },
 };

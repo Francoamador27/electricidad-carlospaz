@@ -9,12 +9,12 @@ export default function SeoText() {
           Electricista e instalador de aire acondicionado en Carlos Paz y Punilla
         </h2>
         <p>
-          Soy Franco y con <strong>Voltis</strong> trabajo como electricista e instalador de aire
+          En <strong>Voltis</strong> trabajamos como electricistas e instaladores de aire
           acondicionado para casas y locales comerciales en Carlos Paz, Cosquín, La Falda, Valle Hermoso, La Cumbre, Icho Cruz, Cabalango,
           Tanti, Bialet Massé, Santa María de Punilla y el resto del valle.
         </p>
         <p>
-          Hago <Link href="/servicios/reparaciones-electricas" className="text-copper-dark font-semibold hover:underline">arreglos y búsqueda de fallas</Link>,{" "}
+          Hacemos <Link href="/servicios/reparaciones-electricas" className="text-copper-dark font-semibold hover:underline">arreglos y búsqueda de fallas</Link>,{" "}
           <Link href="/servicios/agregados-electricos" className="text-copper-dark font-semibold hover:underline">tomacorrientes, bocas de luz y ventiladores de techo</Link>,{" "}
           <Link href="/servicios/tableros-electricos" className="text-copper-dark font-semibold hover:underline">tableros</Link>,{" "}
           <Link href="/comercios" className="text-copper-dark font-semibold hover:underline">adecuación de locales</Link> e{" "}
@@ -22,17 +22,17 @@ export default function SeoText() {
           Gestionamos el certificado de instalación apta a través de un electricista matriculado.
         </p>
         <p>
-          También hago la{" "}
+          También hacemos la{" "}
           <Link href={RUTA_AIRE} className="text-copper-dark font-semibold hover:underline">instalación de aires acondicionados split</Link>:
-          coloco el equipo y dejo la línea eléctrica y la térmica que necesita, sin que tengas que
-          llamar a dos personas.
+          colocamos el equipo y dejamos la línea eléctrica y la térmica que necesita, sin que tengas que
+          llamar a nadie más.
         </p>
         <p>
-          Cada trabajo tiene <strong>garantía escrita</strong>. Atiendo {NEGOCIO.horarioTexto}. Llamame al{" "}
+          Cada trabajo tiene <strong>garantía escrita</strong>. Atendemos {NEGOCIO.horarioTexto}. Llamanos al{" "}
           <a href={LINK_TELEFONO} className="text-copper-dark font-semibold hover:underline">
             {NEGOCIO.telefonoVisible}
           </a>{" "}
-          o escribime por{" "}
+          o escribinos por{" "}
           <a href={linkWhatsapp()} target="_blank" rel="noopener noreferrer" className="text-copper-dark font-semibold hover:underline">
             WhatsApp
           </a>

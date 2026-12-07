@@ -110,7 +110,7 @@ export default function Header() {
             Zonas
           </Link>
           <Link href="/about" className="font-display text-ink hover:text-copper transition-colors">
-            Quién soy
+            Quiénes somos
           </Link>
           <Link href="/blog" className="font-display text-ink hover:text-copper transition-colors">
             Blog
@@ -192,7 +192,7 @@ export default function Header() {
             className="font-display block py-3 text-ink font-medium border-b border-warm-border"
             onClick={() => setMenuOpen(false)}
           >
-            Quién soy
+            Quiénes somos
           </Link>
           <Link
             href="/blog"

@@ -53,7 +53,7 @@ const services = [
   {
     Icon: BulbIcon,
     title: "Tomacorrientes, bocas de luz y ventiladores",
-    description: "Agrego lo que te falta sobre la instalación que ya tenés, incluidos ventiladores de techo.",
+    description: "Agregamos lo que te falta sobre la instalación que ya tenés, incluidos ventiladores de techo.",
     href: "/servicios/agregados-electricos",
   },
   {
@@ -77,7 +77,7 @@ const services = [
   {
     Icon: SnowIcon,
     title: "Instalación de aire acondicionado",
-    description: "Coloco tu split y dejo la línea eléctrica y la térmica que el equipo necesita.",
+    description: "Colocamos tu split y dejamos la línea eléctrica y la térmica que el equipo necesita.",
     href: RUTA_AIRE,
   },
 ];
@@ -92,7 +92,7 @@ export default function ServicesGrid() {
               Servicios
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-ink leading-tight">
-              Qué puedo hacer<br className="hidden sm:block" />por vos.
+              Qué podemos hacer<br className="hidden sm:block" />por vos.
             </h2>
           </div>
           <p className="text-warm-gray text-sm leading-relaxed md:max-w-xs">

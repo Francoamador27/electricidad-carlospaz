@@ -22,7 +22,7 @@ export default function Footer() {
             <span className="font-display text-parchment font-bold text-lg">Voltis</span>
           </Link>
           <p className="text-sm leading-relaxed">
-            Soy Franco, electricista e instalador de aire acondicionado en Carlos Paz y Punilla, para casas y comercios. Trabajo con garantía escrita.
+            Somos Voltis: electricidad e instalación de aire acondicionado en Carlos Paz y Punilla, para casas y comercios. Trabajamos con garantía escrita.
           </p>
           <BotonResena className="mt-4" />
         </div>
@@ -52,7 +52,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             <li>
               <Link href="/about" className="hover:text-copper transition-colors">
-                Quién soy
+                Quiénes somos
               </Link>
             </li>
             <li>

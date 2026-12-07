@@ -3,7 +3,7 @@ import type { Pregunta } from "@/lib/servicios";
 
 export const BENEFICIOS = [
   "Respuesta en el día",
-  "Trabajo con garantía escrita",
+  "Trabajamos con garantía escrita",
   "Presupuesto sin cargo por WhatsApp",
 ];
 

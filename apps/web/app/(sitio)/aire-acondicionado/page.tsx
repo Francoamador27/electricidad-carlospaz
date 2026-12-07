@@ -74,20 +74,20 @@ const ICONOS = [
 
 const PASOS = [
   {
-    titulo: "Me pasás el equipo y el lugar",
-    texto: "Modelo o frigorías y un par de fotos. Te respondo en el día con el presupuesto.",
+    titulo: "Nos pasás el equipo y el lugar",
+    texto: "Modelo o frigorías y un par de fotos. Te respondemos en el día con el presupuesto.",
   },
   {
-    titulo: "Reviso la parte eléctrica",
-    texto: "Miro el tablero y el circuito. Si el equipo necesita su línea y su térmica, las dejo hechas.",
+    titulo: "Revisamos la parte eléctrica",
+    texto: "Miramos el tablero y el circuito. Si el equipo necesita su línea y su térmica, las dejamos hechas.",
   },
   {
-    titulo: "Coloco las dos unidades",
+    titulo: "Colocamos las dos unidades",
     texto: "Interior nivelada y con caída para el desagüe; exterior firme sobre ménsulas, con cañerías aisladas y prolijas.",
   },
   {
     titulo: "Vacío, prueba y entrega",
-    texto: "Hago el vacío del circuito, lo pongo en marcha y te lo dejo andando, con la garantía por escrito.",
+    texto: "Hacemos el vacío del circuito, lo ponemos en marcha y te lo dejamos andando, con la garantía por escrito.",
   },
 ];
 
@@ -108,12 +108,12 @@ const ELECTRICIDAD = [
   {
     href: "/servicios/agregados-electricos",
     titulo: "Tomacorriente para el equipo",
-    texto: "Agrego la toma donde va la unidad interior, tomada del circuito que corresponde.",
+    texto: "Agregamos la toma donde va la unidad interior, tomada del circuito que corresponde.",
   },
   {
     href: "/servicios/instalaciones-domiciliarias",
     titulo: "Obra nueva o reforma",
-    texto: "Dejo previstos los aires de toda la casa junto con la instalación eléctrica.",
+    texto: "Dejamos previstos los aires de toda la casa junto con la instalación eléctrica.",
   },
 ];
 
@@ -235,15 +235,15 @@ export default function AireAcondicionadoPage() {
               Instalador y electricista
             </p>
             <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-4">
-              El aire y la electricidad, con la misma persona
+              El aire y la electricidad, con el mismo equipo
             </h2>
             <p className="text-muted leading-relaxed mb-4">
               Soy Franco. Muchos aires fallan o hacen saltar la térmica porque quedaron enchufados a un
-              circuito que no daba para más. Yo reviso el tablero antes de colgar el equipo y dejo la
-              parte eléctrica resuelta, sin que tengas que llamar a otro.
+              circuito que no daba para más. Revisamos el tablero antes de colgar el equipo y dejamos la
+              parte eléctrica resuelta, sin que tengas que llamar a nadie más.
             </p>
             <p className="text-muted leading-relaxed">
-              Te atiendo yo, de la consulta al equipo andando.
+              Vamos en equipo a instalar, y te acompañamos de la consulta al equipo andando.
             </p>
           </div>
           <ul className="space-y-3">
@@ -311,7 +311,7 @@ export default function AireAcondicionadoPage() {
           </div>
           <p className="text-warm-gray text-sm leading-relaxed mt-4">
             Son valores orientativos: si al ambiente le da el sol de la tarde, tiene mucho vidrio o el
-            techo es alto, conviene subir un escalón. Contame cómo es y te digo cuál te sirve.
+            techo es alto, conviene subir un escalón. Contanos cómo es y te decimos cuál te sirve.
           </p>
         </div>
       </section>

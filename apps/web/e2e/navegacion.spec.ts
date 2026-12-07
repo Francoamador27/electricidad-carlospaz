@@ -96,6 +96,6 @@ test("los proyectos de referencia se ven y enlazan a su servicio", async ({ page
 test("la home muestra beneficios reales y no reseñas inventadas", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("+500")).toHaveCount(0);
-  await expect(page.getByText("Trabajo con garantía escrita").first()).toBeVisible();
+  await expect(page.getByText("Trabajamos con garantía escrita").first()).toBeVisible();
   await expect(page.getByText("Marcela R.")).toHaveCount(0);
 });

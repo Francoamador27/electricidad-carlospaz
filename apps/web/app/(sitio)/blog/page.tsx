@@ -80,7 +80,7 @@ export default async function BlogPage() {
               ¿Tenés una pregunta sobre electricidad en Carlos Paz?
             </p>
             <p className="text-slate-600 text-sm mb-4">
-              Escribime y lo vemos, sin cargo.
+              Escribinos y lo vemos, sin cargo.
             </p>
             <Button href="/contacto" variant="secondary">
               Consultar gratis

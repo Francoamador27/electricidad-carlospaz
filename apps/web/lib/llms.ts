@@ -11,7 +11,7 @@ const publicados = <T extends { estado: string }>(filas: T[]) => filas.filter((f
 function encabezado(): string {
   return `# ${NEGOCIO.nombre} — Electricista e instalador de aire acondicionado en Villa Carlos Paz, Córdoba
 
-> ${NEGOCIO.nombre} es el servicio de electricidad y aire acondicionado de Franco, electricista e instalador de aire acondicionado en Villa Carlos Paz, Córdoba, Argentina, para casas y locales comerciales. Instala aires acondicionados split con su línea eléctrica y hace arreglos y búsqueda de fallas, tomacorrientes, bocas de luz, ventiladores de techo, tableros, adecuación de locales e instalaciones completas en Carlos Paz y todo el Valle de Punilla. Gestionamos el certificado de instalación apta a través de un electricista matriculado.
+> ${NEGOCIO.nombre} es el servicio de electricidad y aire acondicionado de Franco y su equipo, electricistas e instaladores de aire acondicionado en Villa Carlos Paz, Córdoba, Argentina, para casas y locales comerciales. Instalan aires acondicionados split con su línea eléctrica y hacen arreglos y búsqueda de fallas, tomacorrientes, bocas de luz, ventiladores de techo, tableros, adecuación de locales e instalaciones completas en Carlos Paz y todo el Valle de Punilla. Gestionamos el certificado de instalación apta a través de un electricista matriculado.
 
 - Teléfono y WhatsApp: ${NEGOCIO.telefonoInternacional} (https://wa.me/${NEGOCIO.whatsapp})
 - Horario: ${NEGOCIO.horarioTexto}.
@@ -55,7 +55,7 @@ ${proyectosPub.map((p) => `- [${p.titulo}](${u(`/proyectos/${p.slug}`)})${p.serv
   secciones.push(`## Optional
 
 - [Contenido completo para IA](${u("/llms-full.txt")}): Todos los artículos, zonas y preguntas frecuentes en un solo archivo.
-- [Quién soy](${u("/about")}): Franco, electricista en Carlos Paz.
+- [Quiénes somos](${u("/about")}): Franco y su equipo, electricistas en Carlos Paz.
 - [Contacto](${u("/contacto")}): WhatsApp, teléfono y formulario.
 - [Política de privacidad](${u("/politica-de-privacidad")})`);
 

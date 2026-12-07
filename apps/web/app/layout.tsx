@@ -82,7 +82,7 @@ const metadataBase: Metadata = {
     siteName: "Voltis",
     title: "Electricista y aire acondicionado en Carlos Paz | Voltis",
     description:
-      "Electricidad e instalación de aire acondicionado para casas y comercios en Carlos Paz y Punilla. Trabajo con garantía escrita.",
+      "Electricidad e instalación de aire acondicionado para casas y comercios en Carlos Paz y Punilla. Trabajamos con garantía escrita.",
     images: [IMAGEN_OG],
   },
 

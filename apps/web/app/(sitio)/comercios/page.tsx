@@ -27,7 +27,7 @@ export default function ComerciosPage() {
           "Tablero con térmicas y disyuntor diferencial",
           "Certificado para la habilitación municipal",
         ]}
-        detalleTitulo="Soy Franco y así trabajo en tu local"
+        detalleTitulo="Así trabajamos en tu local"
         detalle={[
           {
             titulo: "Trabajo coordinado para no cerrar",
@@ -35,7 +35,7 @@ export default function ComerciosPage() {
           },
           {
             titulo: "Adecuación del local",
-            texto: "Reviso lo que hay y te digo qué hace falta cambiar, sin agregar trabajos de más.",
+            texto: "Revisamos lo que hay y te decimos qué hace falta cambiar, sin agregar trabajos de más.",
           },
           {
             titulo: "Iluminación y tablero",
@@ -46,7 +46,7 @@ export default function ComerciosPage() {
             texto: `${CERTIFICADO_GESTION}.`,
           },
         ]}
-        cierre="Contame qué local tenés y qué te están pidiendo. Te respondo en el día."
+        cierre="Contanos qué local tenés y qué te están pidiendo. Te respondemos en el día."
       />
     </>
   );

@@ -41,7 +41,7 @@ export default function DosRubros() {
     <section className="bg-parchment pt-14 md:pt-20">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-6">
-          Dos oficios, una sola persona
+          Dos oficios, un mismo equipo
         </h2>
         <div className="grid md:grid-cols-2 gap-4">
           {RUBROS.map((r) => (

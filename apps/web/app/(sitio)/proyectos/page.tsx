@@ -28,7 +28,7 @@ export default async function ProjectsPage() {
             Trabajos eléctricos en Carlos Paz y Punilla
           </h1>
           <p className="text-slate-300 text-lg max-w-3xl mx-auto">
-            Ejemplos del tipo de trabajo que hago en casas y locales comerciales de Carlos Paz y Punilla.
+            Ejemplos del tipo de trabajo que hacemos en casas y locales comerciales de Carlos Paz y Punilla.
           </p>
         </div>
       </section>
@@ -48,7 +48,7 @@ export default async function ProjectsPage() {
           ) : (
             <div className="max-w-2xl mx-auto text-center py-8">
               <p className="text-slate-700 text-lg mb-6">
-                Estoy sumando fotos de mis últimos trabajos. Mientras tanto, contanos qué
+                Estamos sumando fotos de nuestros últimos trabajos. Mientras tanto, contanos qué
                 necesitás y te pasamos un presupuesto sin cargo.
               </p>
               <Link

@@ -3,16 +3,16 @@ import { StaggerGrid, StaggerItem } from "@/components/ui/StaggerGrid";
 
 const reasons = [
   {
-    title: "Te atiendo yo",
-    description: "Hablás directamente con quien hace el trabajo, sin intermediarios.",
+    title: "Trato directo",
+    description: "Hablás directamente con quienes hacen el trabajo, sin intermediarios.",
   },
   {
     title: "Respuesta rápida",
     description:
-      "Te respondo en el día por WhatsApp y coordinamos en Carlos Paz y todo Punilla.",
+      "Te respondemos en el día por WhatsApp y coordinamos en Carlos Paz y todo Punilla.",
   },
   {
-    title: "Trabajo con garantía",
+    title: "Trabajamos con garantía",
     description:
       "Cada trabajo tiene garantía por escrito.",
   },
@@ -24,7 +24,7 @@ const reasons = [
   {
     title: "Trabajo prolijo",
     description:
-      "Dejo todo ordenado y funcionando, y te explico qué hice.",
+      "Dejamos todo ordenado y funcionando, y te explicamos qué hicimos.",
   },
   {
     title: "Cobertura local",
@@ -39,10 +39,10 @@ export default function WhyUs() {
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <AnimateIn className="mb-12">
           <span className="font-display text-copper-dark text-xs font-semibold tracking-[0.2em] uppercase block mb-2">
-            Por qué conmigo
+            Por qué con nosotros
           </span>
           <h2 className="font-display text-3xl md:text-4xl font-bold text-ink">
-            Un electricista cerca,<br className="hidden sm:block" />en Carlos Paz.
+            Electricistas cerca,<br className="hidden sm:block" />en Carlos Paz.
           </h2>
         </AnimateIn>
 

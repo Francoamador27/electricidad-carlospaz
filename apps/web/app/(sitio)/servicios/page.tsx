@@ -25,7 +25,7 @@ export default function ServicesPage() {
             Electricidad y aire acondicionado en Carlos Paz
           </h1>
           <p className="text-muted text-lg max-w-3xl">
-            Para casas y comercios. Decime qué necesitás y te respondo en el día por WhatsApp.
+            Para casas y comercios. Decinos qué necesitás y te respondemos en el día por WhatsApp.
           </p>
         </div>
       </section>

@@ -15,10 +15,10 @@ export default async function FeaturedProjects() {
             Trabajos de referencia
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2">
-            Ejemplos de lo que puedo hacer
+            Ejemplos de lo que podemos hacer
           </h2>
           <p className="text-slate-600 mt-3 max-w-2xl mx-auto">
-            Ejemplos del tipo de trabajo que hago en casas y locales comerciales de Punilla.
+            Ejemplos del tipo de trabajo que hacemos en casas y locales comerciales de Punilla.
           </p>
         </div>
 
