@@ -31,16 +31,16 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 md:px-8 pt-8 pb-14 md:py-24 grid lg:grid-cols-[1.5fr_1fr] gap-8 lg:gap-16 items-center">
         <div>
           <p className="font-display text-copper text-xs font-semibold tracking-[0.25em] uppercase mb-4">
-            Carlos Paz · Punilla · Córdoba
+            Electricidad · Aire acondicionado · Carlos Paz
           </p>
 
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-[1.05] tracking-tight mb-4">
-            Electricista en Carlos Paz para casas y comercios
+            Electricista e instalador de aire acondicionado en Carlos Paz
           </h1>
 
           <p className="text-muted text-base md:text-lg leading-relaxed mb-6 max-w-[560px]">
-            Arreglos, agregados e instalaciones: tomacorrientes, bocas de luz, ventiladores de techo,
-            tableros y fallas. Respondo en el día por WhatsApp.
+            Para casas y comercios. Arreglos, tableros e instalaciones eléctricas, y la instalación de
+            tu aire acondicionado con su línea propia. Respondo en el día por WhatsApp.
           </p>
 
           <BotonesContacto mensaje={MENSAJE_WHATSAPP} className="mb-8" />

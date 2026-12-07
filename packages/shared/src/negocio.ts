@@ -33,10 +33,16 @@ export function textoPedirResena(nombre?: string | null): string {
 
 export const MENSAJE_WHATSAPP = "Hola, necesito un electricista";
 export const MENSAJE_COMERCIOS = "Hola, tengo un local y necesito un electricista";
+export const MENSAJE_AIRE = "Hola, quiero instalar un aire acondicionado";
+
+// El aire acondicionado es el segundo rubro del negocio: tiene página propia fuera de /servicios.
+export const SLUG_AIRE = "instalacion-aire-acondicionado";
+export const RUTA_AIRE = "/aire-acondicionado";
 
 // El contenido de cada landing vive en apps/web/lib/servicios.ts.
 // El orden es el de los listados; `principal: false` son los servicios secundarios.
 // `resumen` se usa en llms.txt; `whatsapp` es el mensaje precargado de la página.
+// `ruta` es opcional: la página del servicio cuando no es /servicios/<slug>.
 export const SERVICIOS = [
   {
     slug: "reparaciones-electricas",
@@ -77,6 +83,16 @@ export const SERVICIOS = [
     principal: true,
     resumen: "Instalación eléctrica completa para obra nueva o reforma: cañerías, cableado, tablero y puesta a tierra.",
     whatsapp: "Hola, necesito una instalación eléctrica completa para una obra o reforma",
+  },
+  {
+    slug: SLUG_AIRE,
+    nombre: "Instalación de aire acondicionado",
+    corto: "Aire acondicionado",
+    principal: true,
+    resumen:
+      "Instalación de aires acondicionados split en casas y comercios, con la línea eléctrica y la térmica propias del equipo.",
+    whatsapp: MENSAJE_AIRE,
+    ruta: RUTA_AIRE,
   },
   {
     slug: "instalacion-ventilador-de-techo",
@@ -123,10 +139,19 @@ export const SLUGS_ANTERIORES: Record<string, string> = {
   "instalaciones-empresariales": "locales-comerciales",
 };
 
+// Página de un servicio a partir de su slug (también para los slugs que vienen de la base).
+export function rutaServicio(slug: string): string {
+  const servicio = SERVICIOS.find((s) => s.slug === slug);
+  return servicio && "ruta" in servicio ? servicio.ruta : `/servicios/${slug}`;
+}
+
+// Los que usan la plantilla /servicios/<slug>.
+export const SERVICIOS_CON_PLANTILLA = SERVICIOS.filter((s) => !("ruta" in s));
+
 // Mensaje precargado según la página (barra fija y botón flotante).
 export function mensajeWhatsappDeRuta(ruta: string): string {
   if (ruta.startsWith("/comercios")) return MENSAJE_COMERCIOS;
-  const servicio = SERVICIOS.find((s) => ruta === `/servicios/${s.slug}`);
+  const servicio = SERVICIOS.find((s) => ruta === rutaServicio(s.slug));
   return servicio?.whatsapp ?? MENSAJE_WHATSAPP;
 }
 

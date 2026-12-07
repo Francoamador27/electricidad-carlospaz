@@ -250,4 +250,5 @@ UTM, `gclid`, `gbraid` y `wbraid` se guardan en `sessionStorage` (con try/catch)
 - Servicios en `apps/web/lib/servicios.ts` con plantilla `/servicios/[slug]`.
 - Fotos del panel: Vercel Blob (R2 pide tarjeta). Se sirven por /img/* del Worker con caché de Cloudflare; cambiar de proveedor = cambiar apps/api/src/lib/fotos.ts.
 - Avisos de consultas por SMTP de Hostinger (smtp.hostinger.com:465) en lugar de Email Routing, para no tocar los MX de proyectoswebsite.com.
+- Segundo rubro (2026-12-07): instalación de aire acondicionado. Página propia `/aire-acondicionado` (no usa `/servicios/[slug]`), link en el menú y bloque "dos rubros" en la home. El servicio vive en `SERVICIOS` con `ruta` propia; los links se arman con `rutaServicio(slug)`. Solo se ofrece instalación (sin service ni carga de gas) hasta que Franco confirme.
 - Login del panel: usuario + contraseña (secretos del Worker) + Turnstile, bloqueo por intentos y sesión firmada de 30 días. Sin Cloudflare Access (pide tarjeta).

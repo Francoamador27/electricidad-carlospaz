@@ -13,6 +13,7 @@ const serviceOptions = [
   "Reparaciones eléctricas",
   "Tableros eléctricos",
   "Iluminación y automatización",
+  "Instalación de aire acondicionado",
   "Otro",
 ];
 
@@ -249,7 +250,7 @@ export default function ContactoForm() {
                     onChange={handleChange}
                     rows={4}
                     className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"
-                    placeholder="Describí brevemente el trabajo eléctrico que necesitás..."
+                    placeholder="Describí brevemente el trabajo que necesitás (electricidad o aire acondicionado)..."
                   />
                 </div>
 

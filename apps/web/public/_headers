@@ -9,3 +9,6 @@
 
 /logo-voltis-200.webp
   Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+/og/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

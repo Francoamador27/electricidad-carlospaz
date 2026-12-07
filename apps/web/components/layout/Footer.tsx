@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp } from "@voltis/shared/negocio";
+import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
 import BotonResena from "@/components/ui/BotonResena";
 
 export default function Footer() {
@@ -22,7 +22,7 @@ export default function Footer() {
             <span className="font-display text-parchment font-bold text-lg">Voltis</span>
           </Link>
           <p className="text-sm leading-relaxed">
-            Soy Franco, electricista en Carlos Paz y Punilla para casas y comercios. Trabajo con garantía escrita.
+            Soy Franco, electricista e instalador de aire acondicionado en Carlos Paz y Punilla, para casas y comercios. Trabajo con garantía escrita.
           </p>
           <BotonResena className="mt-4" />
         </div>
@@ -33,7 +33,7 @@ export default function Footer() {
           <ul className="space-y-2 text-sm">
             {SERVICIOS.map((s) => (
               <li key={s.slug}>
-                <Link href={`/servicios/${s.slug}`} className="hover:text-copper transition-colors">
+                <Link href={rutaServicio(s.slug)} className="hover:text-copper transition-colors">
                   {s.corto}
                 </Link>
               </li>
@@ -134,7 +134,7 @@ export default function Footer() {
       <div className="border-t border-dark-border py-4">
         <div className="max-w-7xl mx-auto px-6 md:px-8 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-muted">
           <p>© {new Date().getFullYear()} Voltis — Todos los derechos reservados.</p>
-          <p>Electricista en Carlos Paz, Punilla y Córdoba, Argentina</p>
+          <p>Electricista y aire acondicionado en Carlos Paz, Punilla, Córdoba</p>
         </div>
       </div>
     </footer>

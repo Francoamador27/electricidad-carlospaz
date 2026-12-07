@@ -12,7 +12,7 @@ import {
   getZonas,
   paramsOVacio,
 } from "@/lib/contenido";
-import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp } from "@voltis/shared/negocio";
+import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
 
 export const dynamicParams = false;
 
@@ -97,7 +97,7 @@ export default async function ZonaPage({ params }: { params: Promise<{ slug: str
             {SERVICIOS.filter((s) => s.principal).map((s) => (
               <li key={s.slug}>
                 <Link
-                  href={`/servicios/${s.slug}`}
+                  href={rutaServicio(s.slug)}
                   className="block border border-slate-200 rounded-lg px-4 py-3 text-slate-800 hover:border-amber-400 transition-colors"
                 >
                   {s.nombre} →

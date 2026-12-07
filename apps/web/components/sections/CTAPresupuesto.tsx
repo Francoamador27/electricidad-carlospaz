@@ -6,7 +6,7 @@ export default function CTAPresupuesto() {
     <section className="bg-slate-900 text-white py-14">
       <div className="max-w-4xl mx-auto px-4 text-center">
         <h2 className="text-2xl md:text-3xl font-bold mb-3">
-          ¿Necesitás un electricista?
+          ¿Necesitás un electricista o instalar un aire?
         </h2>
         <p className="text-slate-300 text-base md:text-lg mb-2 max-w-2xl mx-auto leading-relaxed">
           No intentes resolver

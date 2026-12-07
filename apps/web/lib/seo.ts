@@ -11,7 +11,7 @@ export const IMAGEN_OG = {
   url: "/logo-voltis.png",
   width: 1024,
   height: 700,
-  alt: "Voltis — Instalaciones eléctricas en Carlos Paz y Punilla",
+  alt: "Voltis — Electricidad y aire acondicionado en Carlos Paz y Punilla",
   type: "image/png",
 };
 

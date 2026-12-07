@@ -15,16 +15,18 @@ const BASE_URL = SITE_URL;
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Electrician",
+  // Segundo rubro: instalación de aire acondicionado.
+  additionalType: "https://schema.org/HVACBusiness",
   "@id": `${BASE_URL}/#organization`,
   name: "Voltis",
   description:
-    "Electricista en Carlos Paz y Punilla, Córdoba, para casas y comercios. Arreglos, agregados, tableros e instalaciones con garantía escrita.",
+    "Electricista e instalador de aire acondicionado en Carlos Paz y Punilla, Córdoba, para casas y comercios. Arreglos, tableros, instalaciones eléctricas y colocación de splits, con garantía escrita.",
   url: BASE_URL,
   logo: {
     "@type": "ImageObject",
     url: `${BASE_URL}/logo-voltis.png`,
-    width: 1080,
-    height: 1080,
+    width: 1024,
+    height: 700,
   },
   image: `${BASE_URL}/logo-voltis.png`,
   telephone: NEGOCIO.telefono,
@@ -53,7 +55,7 @@ const websiteSchema = {
   "@id": `${BASE_URL}/#website`,
   name: "Voltis",
   url: BASE_URL,
-  description: "Electricista en Carlos Paz y Punilla, Córdoba, para casas y comercios.",
+  description: "Electricista e instalador de aire acondicionado en Carlos Paz y Punilla, Córdoba.",
   publisher: { "@id": `${BASE_URL}/#organization` },
   inLanguage: "es-AR",
 };

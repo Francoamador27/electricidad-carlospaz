@@ -1,37 +1,45 @@
 import Link from "next/link";
+import { RUTA_AIRE } from "@voltis/shared/negocio";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { StaggerGrid, StaggerItem } from "@/components/ui/StaggerGrid";
 
 const HomeIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M3 10.5L12 2L21 10.5V21H15V15H9V21H3V10.5Z" />
   </svg>
 );
 
 const BuildingIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="3" y="3" width="18" height="18" />
     <path d="M8 3v18M16 3v18M3 8h5M16 8h5M3 13h5M16 13h5" />
   </svg>
 );
 
 const BoltIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
   </svg>
 );
 
 const PanelIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="1" />
     <path d="M7 2v20M11 7h8M11 12h8M11 17h5M4 7h1M4 12h1M4 17h1" />
   </svg>
 );
 
 const BulbIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M9 21h6M10.5 17.5C7.5 16.6 5 14.3 5 12a7 7 0 1114 0c0 2.3-2.5 4.6-5.5 5.5M10.5 17.5h3" />
     <path d="M10.5 17.5v-3a1.5 1.5 0 013 0v3" />
+  </svg>
+);
+
+const SnowIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7" />
+    <path d="M9 4l3 3 3-3M9 20l3-3 3 3" />
   </svg>
 );
 
@@ -65,6 +73,12 @@ const services = [
     title: "Instalación completa",
     description: "Toda la instalación para obra nueva o reforma, de las cañerías al tablero.",
     href: "/servicios/instalaciones-domiciliarias",
+  },
+  {
+    Icon: SnowIcon,
+    title: "Instalación de aire acondicionado",
+    description: "Coloco tu split y dejo la línea eléctrica y la térmica que el equipo necesita.",
+    href: RUTA_AIRE,
   },
 ];
 

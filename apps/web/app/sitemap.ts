@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SERVICIOS } from "@voltis/shared/negocio";
+import { SERVICIOS, rutaServicio } from "@voltis/shared/negocio";
 import { SITE_URL } from "@/lib/site";
 import { getPosts, getProyectos, getZonas } from "@/lib/contenido";
 
@@ -27,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url("/contacto", { changeFrequency: "yearly", priority: 0.85 }),
     url("/comercios", { changeFrequency: "monthly", priority: 0.9 }),
     url("/servicios", { changeFrequency: "monthly", priority: 0.9 }),
-    ...SERVICIOS.map((s) => url(`/servicios/${s.slug}`, { changeFrequency: "monthly", priority: 0.85 })),
+    ...SERVICIOS.map((s) => url(rutaServicio(s.slug), { changeFrequency: "monthly", priority: 0.85 })),
     url("/zonas", { changeFrequency: "monthly", priority: 0.8 }),
     ...publicados(zonas).map((z) =>
       url(`/zonas/${z.slug}`, { lastModified: z.updatedAt, changeFrequency: "monthly", priority: 0.8 }),

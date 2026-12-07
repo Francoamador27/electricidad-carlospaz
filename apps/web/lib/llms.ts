@@ -1,6 +1,6 @@
 // Contenido de /llms.txt y /llms-full.txt (https://llmstxt.org), generado en el build
 // desde la base para que nunca quede desactualizado.
-import { LOCALIDADES, NEGOCIO, SERVICIOS } from "@voltis/shared/negocio";
+import { LOCALIDADES, NEGOCIO, SERVICIOS, rutaServicio } from "@voltis/shared/negocio";
 import { getPosts, getProyectosConRelaciones, getZonas } from "@/lib/contenido";
 import { SITE_URL } from "@/lib/site";
 import { aMarkdown } from "@/lib/contenido-html";
@@ -9,9 +9,9 @@ const u = (path: string) => `${SITE_URL}${path}`;
 const publicados = <T extends { estado: string }>(filas: T[]) => filas.filter((f) => f.estado === "publicado");
 
 function encabezado(): string {
-  return `# ${NEGOCIO.nombre} — Electricista en Villa Carlos Paz, Córdoba
+  return `# ${NEGOCIO.nombre} — Electricista e instalador de aire acondicionado en Villa Carlos Paz, Córdoba
 
-> ${NEGOCIO.nombre} es el servicio de electricidad de Franco, electricista en Villa Carlos Paz, Córdoba, Argentina, para casas y locales comerciales. Hace arreglos y búsqueda de fallas, tomacorrientes, bocas de luz, ventiladores de techo, tableros, adecuación de locales e instalaciones completas en Carlos Paz y todo el Valle de Punilla. Gestionamos el certificado de instalación apta a través de un electricista matriculado.
+> ${NEGOCIO.nombre} es el servicio de electricidad y aire acondicionado de Franco, electricista e instalador de aire acondicionado en Villa Carlos Paz, Córdoba, Argentina, para casas y locales comerciales. Instala aires acondicionados split con su línea eléctrica y hace arreglos y búsqueda de fallas, tomacorrientes, bocas de luz, ventiladores de techo, tableros, adecuación de locales e instalaciones completas en Carlos Paz y todo el Valle de Punilla. Gestionamos el certificado de instalación apta a través de un electricista matriculado.
 
 - Teléfono y WhatsApp: ${NEGOCIO.telefonoInternacional} (https://wa.me/${NEGOCIO.whatsapp})
 - Horario: ${NEGOCIO.horarioTexto}.
@@ -27,7 +27,7 @@ export async function generarLlmsTxt(): Promise<string> {
     encabezado(),
     `## Servicios
 
-${SERVICIOS.map((s) => `- [${s.nombre}](${u(`/servicios/${s.slug}`)}): ${s.resumen}`).join("\n")}
+${SERVICIOS.map((s) => `- [${s.nombre}](${u(rutaServicio(s.slug))}): ${s.resumen}`).join("\n")}
 - [Certificado de Instalación Eléctrica Apta](${u("/certificado-instalacion-electrica-apta")}): Qué es el certificado de la Ley 10.281 de Córdoba, cuándo lo pide la distribuidora y cómo lo gestionamos.`,
   ];
 
@@ -74,7 +74,7 @@ export async function generarLlmsFull(): Promise<string> {
   const [posts, zonas, proyectos] = await Promise.all([getPosts(), getZonas(), getProyectosConRelaciones()]);
   const partes = [
     encabezado(),
-    `## Servicios\n\n${SERVICIOS.map((s) => `### ${s.nombre}\n\n${s.resumen}\n\nMás información: ${u(`/servicios/${s.slug}`)}`).join("\n\n")}`,
+    `## Servicios\n\n${SERVICIOS.map((s) => `### ${s.nombre}\n\n${s.resumen}\n\nMás información: ${u(rutaServicio(s.slug))}`).join("\n\n")}`,
     `## Certificado de Instalación Eléctrica Apta (Ley 10.281)\n\n${FAQ_CERTIFICADO.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n")}\n\nMás información: ${u("/certificado-instalacion-electrica-apta")}`,
   ];
 

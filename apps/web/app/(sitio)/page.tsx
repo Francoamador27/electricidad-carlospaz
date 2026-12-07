@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import Hero from "@/components/sections/Hero";
+import DosRubros from "@/components/sections/DosRubros";
 import ServicesGrid from "@/components/sections/ServicesGrid";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Testimonials from "@/components/sections/Testimonials";
@@ -11,9 +12,9 @@ import CTAPresupuesto from "@/components/sections/CTAPresupuesto";
 import ContactBanner from "@/components/sections/ContactBanner";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Electricista en Carlos Paz para casas y comercios",
+  titulo: "Electricista y aire acondicionado en Carlos Paz",
   descripcion:
-    "Electricista en Carlos Paz para casas y comercios: arreglos, tomacorrientes, bocas de luz, ventiladores de techo, tableros e instalaciones. Respondo en el día.",
+    "Electricista e instalador de aire acondicionado en Carlos Paz para casas y comercios: arreglos, tableros, instalaciones eléctricas y colocación de splits.",
   ruta: "/",
   tituloAbsoluto: true,
 });
@@ -24,7 +25,10 @@ export default function HomePage() {
       {/* 1. Hero — CTA principal + beneficios */}
       <Hero />
 
-      {/* 2. Servicios — Los 5 principales */}
+      {/* 1b. Los dos rubros: electricidad y aire acondicionado */}
+      <DosRubros />
+
+      {/* 2. Servicios principales */}
       <ServicesGrid />
 
       {/* 3. Proyectos destacados con imágenes */}

@@ -1,4 +1,5 @@
 // Medición: eventos a GTM (dataLayer) y registro propio de clics en la API.
+import { RUTA_AIRE, SLUG_AIRE } from "@voltis/shared/negocio";
 
 type Params = Record<string, string | undefined>;
 
@@ -83,13 +84,13 @@ export function leerAtribucion(): Record<string, string> | undefined {
   }
 }
 
-// Servicio y zona según la URL actual (/servicios/<slug>, /zonas/<slug>).
+// Servicio y zona según la URL actual (/servicios/<slug>, /aire-acondicionado, /zonas/<slug>).
 export function contextoPagina(): { pagina: string; servicio?: string; zona?: string } {
   const pagina = window.location.pathname;
   const [, seccion, slug] = pagina.split("/");
   return {
     pagina,
-    servicio: seccion === "servicios" && slug ? slug : undefined,
+    servicio: pagina === RUTA_AIRE ? SLUG_AIRE : seccion === "servicios" && slug ? slug : undefined,
     zona: seccion === "zonas" && slug ? slug : undefined,
   };
 }

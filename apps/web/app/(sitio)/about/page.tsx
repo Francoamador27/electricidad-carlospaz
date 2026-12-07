@@ -8,7 +8,7 @@ import { MENSAJE_WHATSAPP } from "@voltis/shared/negocio";
 export const metadata: Metadata = metaPagina({
   titulo: "Quién soy — Franco, electricista en Carlos Paz",
   descripcion:
-    "Soy Franco, electricista en Carlos Paz para casas y comercios. Trabajo prolijo, respuesta rápida y garantía escrita en cada trabajo.",
+    "Soy Franco, electricista e instalador de aire acondicionado en Carlos Paz. Trabajo prolijo, respuesta rápida y garantía escrita en cada trabajo.",
   ruta: "/about",
 });
 
@@ -24,8 +24,9 @@ export default function QuienSoyPage() {
           <h1 className="font-display text-4xl md:text-5xl font-bold text-ink mb-5">Quién soy</h1>
           <div className="space-y-4 text-warm-gray leading-relaxed mb-8">
             <p>
-              Soy Franco, electricista en Carlos Paz. Voltis es mi servicio de electricidad para casas
-              y locales comerciales de la ciudad y del Valle de Punilla.
+              Soy Franco, electricista e instalador de aire acondicionado en Carlos Paz. Voltis es mi
+              servicio de electricidad y aire acondicionado para casas y locales comerciales de la
+              ciudad y del Valle de Punilla.
             </p>
             <p>
               Cuando me escribís, te respondo yo y en el día. Te paso un presupuesto claro y, si

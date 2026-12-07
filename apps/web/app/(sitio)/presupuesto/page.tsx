@@ -4,9 +4,9 @@ import PresupuestoForm from "@/components/forms/PresupuestoForm";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Pedir presupuesto eléctrico en Carlos Paz",
+  titulo: "Pedir presupuesto de electricidad o aire acondicionado",
   descripcion:
-    "Solicitá tu presupuesto sin cargo para arreglos, agregados, tableros o instalaciones en casas y comercios de Carlos Paz y Punilla.",
+    "Solicitá tu presupuesto sin cargo para arreglos, tableros, instalaciones eléctricas o instalación de aire acondicionado en Carlos Paz y Punilla.",
   ruta: "/presupuesto",
 });
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { rutaServicio } from "@voltis/shared/negocio";
 import ContactBanner from "@/components/sections/ContactBanner";
 import FotoImg from "@/components/ui/FotoImg";
 import Contenido from "@/components/ui/Contenido";
@@ -110,7 +111,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
           <div className="mt-10 flex flex-wrap gap-4 text-sm">
             {p.servicio && (
               <Link
-                href={`/servicios/${p.servicio.slug}`}
+                href={rutaServicio(p.servicio.slug)}
                 className="text-amber-700 font-semibold hover:underline"
               >
                 Servicio: {p.servicio.nombre} →

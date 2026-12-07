@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { rutaServicio } from "@voltis/shared/negocio";
 import ContactBanner from "@/components/sections/ContactBanner";
 import CTAPresupuesto from "@/components/sections/CTAPresupuesto";
 import Contenido from "@/components/ui/Contenido";
@@ -104,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="mt-10 text-slate-700">
               ¿Necesitás ayuda con esto?{" "}
               <Link
-                href={`/servicios/${servicio.slug}`}
+                href={rutaServicio(servicio.slug)}
                 className="text-amber-700 font-semibold hover:underline"
               >
                 Mirá el servicio: {servicio.nombre.toLowerCase()} →

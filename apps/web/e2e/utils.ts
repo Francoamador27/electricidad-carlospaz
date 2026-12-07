@@ -11,6 +11,7 @@ export const PAGINAS = [
   "/servicios/agregados-electricos",
   "/servicios/instalacion-ventilador-de-techo",
   "/comercios",
+  "/aire-acondicionado",
   "/servicios/tableros-electricos",
   "/servicios/reparaciones-electricas",
   "/servicios/mantenimiento-electricidad",

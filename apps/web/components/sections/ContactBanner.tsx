@@ -7,7 +7,7 @@ export default function ContactBanner() {
     <section className="bg-amber-500 py-16">
       <div className="max-w-7xl mx-auto px-4 text-center">
         <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-          ¿Necesitás un electricista en Carlos Paz?
+          ¿Necesitás un electricista o instalar un aire en Carlos Paz?
         </h2>
         <p className="text-slate-800 text-lg max-w-2xl mx-auto mb-8">
           Escribime y te respondo en el día, en Carlos Paz y Punilla.

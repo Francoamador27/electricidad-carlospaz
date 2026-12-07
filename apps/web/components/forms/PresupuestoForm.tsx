@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 import type { QuoteFormData } from "@/types";
@@ -13,6 +13,7 @@ const serviceOptions = [
   "Reparaciones eléctricas",
   "Tableros eléctricos",
   "Iluminación y automatización",
+  "Instalación de aire acondicionado",
   "Otro",
 ];
 
@@ -51,7 +52,7 @@ export default function PresupuestoForm() {
     };
 
     const lines = [
-      "Hola! Quiero solicitar un presupuesto eléctrico 👇",
+      "Hola! Quiero solicitar un presupuesto 👇",
       "",
       `*Nombre:* ${form.name}`,
       `*Teléfono:* ${form.phone}`,
@@ -265,7 +266,7 @@ export default function PresupuestoForm() {
                     onChange={handleChange}
                     rows={5}
                     className="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"
-                    placeholder="Describí el trabajo eléctrico que necesitás. Cuanto más detalle, mejor presupuesto podemos darte..."
+                    placeholder="Describí el trabajo que necesitás (electricidad o aire acondicionado). Cuanto más detalle, mejor presupuesto podemos darte..."
                   />
                 </div>
 

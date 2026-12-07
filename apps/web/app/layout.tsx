@@ -25,14 +25,18 @@ const metadataBase: Metadata = {
   metadataBase: new URL(BASE_URL),
 
   title: {
-    default: "Electricista en Carlos Paz para casas y comercios | Voltis",
+    default: "Electricista y aire acondicionado en Carlos Paz | Voltis",
     template: "%s | Voltis",
   },
 
   description:
-    "Electricista en Carlos Paz para casas y comercios: arreglos, tomacorrientes, bocas de luz, ventiladores de techo, tableros e instalaciones. Respondo en el día.",
+    "Electricista e instalador de aire acondicionado en Carlos Paz para casas y comercios: arreglos, tableros, instalaciones eléctricas y colocación de splits.",
 
   keywords: [
+    "instalación de aire acondicionado Carlos Paz",
+    "instalador de aire acondicionado Carlos Paz",
+    "instalación de split Carlos Paz",
+    "aire acondicionado Punilla",
     "electricista en Carlos Paz",
     "electricista Carlos Paz",
     "electricista para casas Carlos Paz",
@@ -58,7 +62,7 @@ const metadataBase: Metadata = {
   creator: "Voltis",
   publisher: "Voltis",
   applicationName: "Voltis",
-  category: "Electricidad y servicios eléctricos",
+  category: "Electricidad y aire acondicionado",
   referrer: "origin-when-cross-origin",
 
   formatDetection: {
@@ -76,17 +80,17 @@ const metadataBase: Metadata = {
     locale: "es_AR",
     url: BASE_URL,
     siteName: "Voltis",
-    title: "Electricista en Carlos Paz para casas y comercios | Voltis",
+    title: "Electricista y aire acondicionado en Carlos Paz | Voltis",
     description:
-      "Arreglos, agregados, tableros e instalaciones para casas y comercios en Carlos Paz y Punilla. Trabajo con garantía escrita.",
+      "Electricidad e instalación de aire acondicionado para casas y comercios en Carlos Paz y Punilla. Trabajo con garantía escrita.",
     images: [IMAGEN_OG],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Electricista en Carlos Paz para casas y comercios | Voltis",
+    title: "Electricista y aire acondicionado en Carlos Paz | Voltis",
     description:
-      "Arreglos, agregados, tableros e instalaciones para casas y comercios en Carlos Paz y Punilla.",
+      "Electricidad e instalación de aire acondicionado para casas y comercios en Carlos Paz y Punilla.",
     images: [IMAGEN_OG.url],
   },
 

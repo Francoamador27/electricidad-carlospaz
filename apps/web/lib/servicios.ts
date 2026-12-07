@@ -272,6 +272,67 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
     cierre: "Pasame el plano o contame cómo es la obra y te armo el presupuesto.",
   },
 
+  // Página propia en /aire-acondicionado (app/(sitio)/aire-acondicionado), no usa /servicios/<slug>.
+  "instalacion-aire-acondicionado": {
+    titulo: "Instalación de aire acondicionado en Carlos Paz",
+    descripcion:
+      "Instalo tu aire acondicionado split en Carlos Paz y Punilla. Soy electricista: te dejo también la línea y la térmica propias del equipo. Con garantía escrita.",
+    etiqueta: "Aire acondicionado",
+    h1: "Instalación de aire acondicionado en Carlos Paz",
+    intro:
+      "Instalo tu split en casa o en tu local y, como soy electricista, también te dejo la línea eléctrica y la térmica que el equipo necesita. Todo en una sola visita.",
+    incluye: [
+      "Colocación de la unidad interior y la exterior",
+      "Cañerías de cobre aisladas, desagüe y cableado entre unidades",
+      "Vacío del circuito y prueba de funcionamiento",
+      "Línea eléctrica y térmica propias para el equipo, si hacen falta",
+    ],
+    detalleTitulo: "Qué instalo",
+    detalle: [
+      {
+        titulo: "Split frío/calor",
+        texto: "El más común en casas y departamentos. Lo dejo fijado, conectado y probado en frío y en calor.",
+      },
+      {
+        titulo: "Split inverter",
+        texto: "Consume menos y hace menos ruido. Pide una instalación cuidada: vacío bien hecho y conexiones sin pérdidas.",
+      },
+      {
+        titulo: "Preinstalación en obra",
+        texto: "Si estás construyendo o reformando, dejo las cañerías, el desagüe y la línea eléctrica embutidos antes del revoque.",
+      },
+      {
+        titulo: "Traslado de un equipo",
+        texto: "Si te mudás o querés cambiarlo de ambiente, lo desinstalo y lo vuelvo a colocar en el lugar nuevo.",
+      },
+    ],
+    faq: [
+      {
+        q: "¿El aire necesita una línea eléctrica propia?",
+        a: "Es lo recomendable: un circuito y una térmica solo para el equipo evitan que salte la luz y que se recalienten los cables. Reviso tu tablero y te digo si hace falta agregarla.",
+      },
+      {
+        q: "¿Qué tengo que mandarte para el presupuesto?",
+        a: "El modelo o las frigorías del equipo, una foto de la pared donde iría la unidad interior y otra de donde quedaría la exterior. Con eso te paso el presupuesto sin cargo.",
+      },
+      {
+        q: "¿Cuánto tarda la instalación?",
+        a: "Una instalación estándar de un split suele resolverse en una jornada. Si hay que agregar la línea eléctrica o las unidades quedan lejos entre sí, te confirmo el tiempo con el presupuesto.",
+      },
+      {
+        q: "¿Qué pasa si las unidades quedan lejos una de la otra?",
+        a: "Se puede, pero hace falta más cañería y más cableado, y eso cambia el presupuesto. Decime la distancia aproximada y lo calculo.",
+      },
+      {
+        q: "¿Tengo que comprar yo el equipo?",
+        a: "Como te quede más cómodo. Si todavía no lo compraste, contame el ambiente y te digo qué capacidad conviene antes de que gastes.",
+      },
+      GARANTIA,
+      ZONA,
+    ],
+    cierre: "Mandame el modelo del equipo y una foto del lugar, y te paso el presupuesto sin cargo.",
+  },
+
   "instalacion-ventilador-de-techo": {
     titulo: "Instalación de ventilador de techo en Carlos Paz",
     descripcion:

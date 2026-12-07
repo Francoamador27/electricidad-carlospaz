@@ -4,9 +4,9 @@ import ContactoForm from "@/components/forms/ContactoForm";
 import { Breadcrumbs } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = metaPagina({
-  titulo: "Contacto — Electricista en Carlos Paz",
+  titulo: "Contacto — Electricista y aire acondicionado en Carlos Paz",
   descripcion:
-    "Contactá a Voltis, electricista en Carlos Paz y Punilla para casas y comercios. WhatsApp, teléfono o formulario: respondo en el día.",
+    "Contactá a Voltis, electricista e instalador de aire acondicionado en Carlos Paz y Punilla. WhatsApp, teléfono o formulario: respondo en el día.",
   ruta: "/contacto",
 });
 

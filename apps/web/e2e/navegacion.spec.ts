@@ -33,6 +33,7 @@ test("el menú lleva a servicios, zonas, proyectos y contacto", async ({ page })
   const nav = page.locator("header");
   for (const [texto, ruta] of [
     ["Zonas", "/zonas"],
+    ["Aire acondicionado", "/aire-acondicionado"],
     ["Proyectos", "/proyectos"],
     ["Contacto", "/contacto"],
   ]) {
@@ -40,6 +41,28 @@ test("el menú lleva a servicios, zonas, proyectos y contacto", async ({ page })
     await expect(page).toHaveURL(new RegExp(`${ruta}$`));
     await page.goto("/");
   }
+});
+
+test("el aire acondicionado tiene página propia y se ve desde la home", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("h1")).toContainText("aire acondicionado");
+  await expect(page.locator("main").getByRole("link", { name: /Instalación de aire acondicionado/ }).first()).toHaveAttribute(
+    "href",
+    "/aire-acondicionado",
+  );
+  await expect(page.locator("footer").getByRole("link", { name: "Aire acondicionado" })).toHaveAttribute(
+    "href",
+    "/aire-acondicionado",
+  );
+
+  await page.goto("/aire-acondicionado");
+  await expect(page.locator("h1")).toHaveText("Instalación de aire acondicionado en Carlos Paz");
+  const tipos = (await page.locator('script[type="application/ld+json"]').allTextContents()).map(
+    (b) => JSON.parse(b)["@type"],
+  );
+  expect(tipos).toEqual(expect.arrayContaining(["Service", "FAQPage", "BreadcrumbList"]));
+  // La plantilla genérica no duplica la página.
+  expect((await page.request.get("/servicios/instalacion-aire-acondicionado")).status()).toBe(404);
 });
 
 test("el footer tiene los servicios secundarios y el certificado", async ({ page }) => {

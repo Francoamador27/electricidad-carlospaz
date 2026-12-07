@@ -3,10 +3,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useRef } from "react";
-import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp } from "@voltis/shared/negocio";
+import { LINK_TELEFONO, NEGOCIO, RUTA_AIRE, SERVICIOS, SLUG_AIRE, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
 
 const services = [
-  ...SERVICIOS.filter((s) => s.principal).map((s) => ({ label: s.corto, href: `/servicios/${s.slug}` })),
+  // El aire acondicionado tiene su propio link en el menú.
+  ...SERVICIOS.filter((s) => s.principal && s.slug !== SLUG_AIRE).map((s) => ({ label: s.corto, href: rutaServicio(s.slug) })),
   { label: "Certificado de instalación apta", href: "/certificado-instalacion-electrica-apta" },
 ];
 
@@ -29,7 +30,9 @@ export default function Header() {
       {/* Top bar */}
       <div className="bg-ink text-muted text-xs py-1.5">
         <div className="max-w-7xl mx-auto px-6 md:px-8 flex justify-between items-center">
-          <span className="tracking-wide">Carlos Paz y Punilla, Córdoba</span>
+          <span className="tracking-wide">
+            <span className="hidden sm:inline">Electricidad y aire acondicionado · </span>Carlos Paz y Punilla
+          </span>
           <div className="flex items-center gap-5">
             <a href={LINK_TELEFONO} className="font-medium text-muted hover:text-copper transition-colors">
               {NEGOCIO.telefonoVisible}
@@ -60,7 +63,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop nav */}
-        <div className="hidden md:flex items-center gap-6 text-sm font-semibold">
+        <div className="hidden lg:flex items-center gap-5 text-sm font-semibold">
           <Link href="/" className="font-display text-ink hover:text-copper transition-colors">
             Inicio
           </Link>
@@ -96,6 +99,10 @@ export default function Header() {
             )}
           </div>
 
+          <Link href={RUTA_AIRE} className="font-display text-ink hover:text-copper transition-colors">
+            Aire acondicionado
+          </Link>
+
           <Link href="/proyectos" className="font-display text-ink hover:text-copper transition-colors">
             Proyectos
           </Link>
@@ -122,7 +129,7 @@ export default function Header() {
 
         {/* Mobile menu button */}
         <button
-          className="md:hidden text-slate-900 p-2"
+          className="lg:hidden text-slate-900 p-2"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Abrir menú"
         >
@@ -132,7 +139,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="md:hidden bg-parchment border-t border-warm-border px-6 pb-4">
+        <div className="lg:hidden bg-parchment border-t border-warm-border px-6 pb-4">
           <Link
             href="/"
             className="font-display block py-3 text-ink font-medium border-b border-warm-border"
@@ -159,6 +166,13 @@ export default function Header() {
               </Link>
             ))}
           </div>
+          <Link
+            href={RUTA_AIRE}
+            className="font-display block py-3 text-ink font-medium border-b border-warm-border"
+            onClick={() => setMenuOpen(false)}
+          >
+            Aire acondicionado
+          </Link>
           <Link
             href="/proyectos"
             className="font-display block py-3 text-ink font-medium border-b border-warm-border"

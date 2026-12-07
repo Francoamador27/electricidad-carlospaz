@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SERVICIOS } from "@voltis/shared/negocio";
+import { SERVICIOS_CON_PLANTILLA as SERVICIOS } from "@voltis/shared/negocio";
 import LandingServicio from "@/components/sections/LandingServicio";
 import ServicioJsonLd from "@/components/seo/ServicioJsonLd";
 import { metaPagina } from "@/lib/seo";
