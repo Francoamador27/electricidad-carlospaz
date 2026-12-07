@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MENSAJE_AIRE, RUTA_AIRE, SLUG_AIRE } from "@voltis/shared/negocio";
+import { LOCALIDADES, MENSAJE_AIRE, RUTA_AIRE, SLUG_AIRE } from "@voltis/shared/negocio";
 import { BENEFICIOS } from "@/components/sections/LandingServicio";
 import ServicioJsonLd from "@/components/seo/ServicioJsonLd";
 import BotonesContacto from "@/components/ui/BotonesContacto";
@@ -35,6 +35,12 @@ export const metadata: Metadata = {
     "instalación de split Carlos Paz",
     "colocación de aire acondicionado Punilla",
     "instalación aire acondicionado inverter Carlos Paz",
+    "colocación de split Carlos Paz",
+    "instalar aire acondicionado Villa Carlos Paz",
+    "instalador de split Punilla",
+    "precio instalación aire acondicionado Carlos Paz",
+    "aire acondicionado Cosquín",
+    "aire acondicionado La Falda",
   ],
 };
 
@@ -125,6 +131,8 @@ export default function AireAcondicionadoPage() {
         faq={contenido.faq}
         descripcion={contenido.descripcion}
         imagen={IMAGEN_OG_AIRE.url}
+        otrosNombres={["Instalación de split", "Colocación de aire acondicionado", "Instalador de aire acondicionado"]}
+        variantes={contenido.detalle}
       />
 
       {/* Hero: H1 y botones visibles sin hacer scroll, también en el celular. */}
@@ -235,7 +243,7 @@ export default function AireAcondicionadoPage() {
               Instalador y electricista
             </p>
             <h2 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-4">
-              El aire y la electricidad, con el mismo equipo
+              Instaladores de aire acondicionado y electricistas, el mismo equipo
             </h2>
             <p className="text-muted leading-relaxed mb-4">
               Soy Franco. Muchos aires fallan o hacen saltar la térmica porque quedaron enchufados a un
@@ -265,7 +273,7 @@ export default function AireAcondicionadoPage() {
       {/* Pasos */}
       <section className="py-14 md:py-20 bg-parchment">
         <div className="max-w-7xl mx-auto px-6 md:px-8">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-8">Cómo es la instalación</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-8">Cómo es la instalación de un split</h2>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PASOS.map((p, i) => (
               <li key={p.titulo} className="bg-white border border-warm-border rounded p-6">
@@ -283,7 +291,7 @@ export default function AireAcondicionadoPage() {
       {/* Capacidad */}
       <section className="py-14 md:py-20 bg-white">
         <div className="max-w-3xl mx-auto px-6 md:px-8">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-3">¿Qué capacidad necesito?</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-3">¿Cuántas frigorías necesito?</h2>
           <p className="text-warm-gray leading-relaxed mb-6">
             Una guía rápida para elegir el equipo según el tamaño del ambiente.
           </p>
@@ -316,10 +324,35 @@ export default function AireAcondicionadoPage() {
         </div>
       </section>
 
+      {/* Dónde: las localidades por su nombre, que es como se busca. */}
+      <section className="py-14 md:py-20 bg-ink text-white">
+        <div className="max-w-5xl mx-auto px-6 md:px-8">
+          <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
+            Instalación de aire acondicionado en Carlos Paz y todo Punilla
+          </h2>
+          <p className="text-muted leading-relaxed mb-6 max-w-3xl">
+            Salimos desde Villa Carlos Paz e instalamos aires acondicionados split en casas, departamentos,
+            cabañas y locales comerciales de estas localidades:
+          </p>
+          <ul className="flex flex-wrap gap-2 mb-6">
+            {LOCALIDADES.map((l) => (
+              <li key={l.slug} className="border border-dark-border rounded-full px-3 py-1.5 text-sm">
+                {l.nombre}
+              </li>
+            ))}
+          </ul>
+          <Link href="/zonas" className="text-copper text-sm font-semibold hover:underline">
+            Ver todas las zonas donde trabajamos →
+          </Link>
+        </div>
+      </section>
+
       {/* Preguntas frecuentes */}
       <section className="py-14 md:py-20 bg-parchment">
         <div className="max-w-3xl mx-auto px-6 md:px-8">
-          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-8">Preguntas frecuentes</h2>
+          <h2 className="font-display text-2xl md:text-3xl font-bold text-ink mb-8">
+            Preguntas frecuentes sobre la instalación de aire acondicionado
+          </h2>
           <div className="space-y-3">
             {contenido.faq.map((item) => (
               <details key={item.q} className="bg-white border border-warm-border rounded p-5">

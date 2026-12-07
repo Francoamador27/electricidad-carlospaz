@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { RUTA_AIRE } from "@voltis/shared/negocio";
 import BotonesContacto from "@/components/ui/BotonesContacto";
 import type { Pregunta } from "@/lib/servicios";
 
@@ -104,6 +106,22 @@ export default function LandingServicio({
           </div>
         </section>
       )}
+
+      {/* El segundo rubro, enlazado desde todas las páginas de electricidad. */}
+      <section className="bg-white border-t border-warm-border">
+        <div className="max-w-5xl mx-auto px-6 md:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <p className="text-ink leading-relaxed">
+            <strong className="font-display">¿También vas a poner un aire?</strong> Hacemos la instalación de
+            aire acondicionado split con su línea eléctrica y su térmica.
+          </p>
+          <Link
+            href={RUTA_AIRE}
+            className="shrink-0 text-copper-dark text-sm font-semibold tracking-wide uppercase hover:underline"
+          >
+            Instalación de aire acondicionado →
+          </Link>
+        </div>
+      </section>
 
       <section className="bg-ink text-white py-14">
         <div className="max-w-3xl mx-auto px-6 md:px-8 text-center">

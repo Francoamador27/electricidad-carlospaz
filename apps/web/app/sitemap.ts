@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SERVICIOS, rutaServicio } from "@voltis/shared/negocio";
+import { SERVICIOS, SLUG_AIRE, rutaServicio } from "@voltis/shared/negocio";
 import { SITE_URL } from "@/lib/site";
 import { getPosts, getProyectos, getZonas } from "@/lib/contenido";
 
@@ -27,7 +27,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     url("/contacto", { changeFrequency: "yearly", priority: 0.85 }),
     url("/comercios", { changeFrequency: "monthly", priority: 0.9 }),
     url("/servicios", { changeFrequency: "monthly", priority: 0.9 }),
-    ...SERVICIOS.map((s) => url(rutaServicio(s.slug), { changeFrequency: "monthly", priority: 0.85 })),
+    // El aire acondicionado es el segundo rubro: su página pesa casi como la portada.
+    ...SERVICIOS.map((s) =>
+      url(rutaServicio(s.slug), { changeFrequency: "monthly", priority: s.slug === SLUG_AIRE ? 0.95 : 0.85 }),
+    ),
     url("/zonas", { changeFrequency: "monthly", priority: 0.8 }),
     ...publicados(zonas).map((z) =>
       url(`/zonas/${z.slug}`, { lastModified: z.updatedAt, changeFrequency: "monthly", priority: 0.8 }),

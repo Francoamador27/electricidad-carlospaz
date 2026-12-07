@@ -12,7 +12,7 @@ import {
   getZonas,
   paramsOVacio,
 } from "@/lib/contenido";
-import { LINK_TELEFONO, NEGOCIO, SERVICIOS, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
+import { LINK_TELEFONO, NEGOCIO, RUTA_AIRE, SERVICIOS, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
 
 export const dynamicParams = false;
 
@@ -31,7 +31,7 @@ export async function generateMetadata({
     titulo: zona.seoTitulo ?? `Electricista en ${zona.nombre}`,
     descripcion:
       zona.seoDescripcion ??
-      `Electricista en ${zona.nombre}, Córdoba, para casas y comercios: arreglos, agregados, tableros e instalaciones. Presupuesto sin cargo.`,
+      `Electricista e instalación de aire acondicionado en ${zona.nombre}, Córdoba, para casas y comercios: arreglos, tableros y splits. Presupuesto sin cargo.`,
     ruta: `/zonas/${zona.slug}`,
     noIndexar: zona.estado === "borrador",
   });
@@ -105,6 +105,31 @@ export default async function ZonaPage({ params }: { params: Promise<{ slug: str
               </li>
             ))}
           </ul>
+
+          {/* Segundo rubro, con el nombre de la localidad: es lo que se busca ("aire acondicionado en Cosquín"). */}
+          <div className="mt-12 border border-slate-200 rounded-lg p-6">
+            <h2 className="text-2xl font-bold text-slate-900 mb-3">
+              Instalación de aire acondicionado en {zona.nombre}
+            </h2>
+            <p className="text-slate-700 leading-relaxed mb-5">
+              También instalamos aires acondicionados split en {zona.nombre}: colocamos las dos unidades,
+              hacemos el vacío y dejamos la línea eléctrica y la térmica propias del equipo. Presupuesto
+              sin cargo por WhatsApp.
+            </p>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 items-center">
+              <Link href={RUTA_AIRE} className="font-bold text-amber-700 hover:underline">
+                Ver instalación de aire acondicionado →
+              </Link>
+              <a
+                href={linkWhatsapp(`Hola, quiero instalar un aire acondicionado en ${zona.nombre}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold text-slate-900 hover:underline"
+              >
+                Pedir presupuesto por WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

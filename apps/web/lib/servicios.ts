@@ -274,7 +274,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
 
   // Página propia en /aire-acondicionado (app/(sitio)/aire-acondicionado), no usa /servicios/<slug>.
   "instalacion-aire-acondicionado": {
-    titulo: "Instalación de aire acondicionado en Carlos Paz",
+    titulo: "Instalación de aire acondicionado split en Carlos Paz",
     descripcion:
       "Instalamos tu aire acondicionado split en Carlos Paz y Punilla. Somos electricistas: te dejamos también la línea y la térmica propias del equipo. Con garantía escrita.",
     etiqueta: "Aire acondicionado",
@@ -287,7 +287,7 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       "Vacío del circuito y prueba de funcionamiento",
       "Línea eléctrica y térmica propias para el equipo, si hacen falta",
     ],
-    detalleTitulo: "Qué instalamos",
+    detalleTitulo: "Qué aires acondicionados instalamos",
     detalle: [
       {
         titulo: "Split frío/calor",
@@ -307,6 +307,10 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       },
     ],
     faq: [
+      {
+        q: "¿Cuánto cuesta instalar un aire acondicionado en Carlos Paz?",
+        a: "Depende de las frigorías del equipo, de la distancia entre la unidad interior y la exterior y de si hay que agregar la línea eléctrica. Mandanos el modelo y una foto del lugar y te pasamos el precio sin cargo, en el día.",
+      },
       {
         q: "¿El aire necesita una línea eléctrica propia?",
         a: "Es lo recomendable: un circuito y una térmica solo para el equipo evitan que salte la luz y que se recalienten los cables. Revisamos tu tablero y te decimos si hace falta agregarla.",
