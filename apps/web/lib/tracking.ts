@@ -13,24 +13,32 @@ declare global {
 // Conversión que ya funciona en la cuenta: se usa hasta cargar las variables de entorno.
 const CONVERSION_ACTUAL = "AW-18521160532/8W6iCNXAlKcdENT2yf9E";
 
+// Acción "Clic WhatsApp" de Google Ads: se suma a la de WhatsApp en todos los links a wa.me.
+const CONVERSION_CLIC_WHATSAPP = "AW-18521160532/rp0GCI3PzskdENT2yf9E";
+
 // Conversiones de Google Ads (send_to de cada acción: AW-XXXXXXXXX/etiqueta).
-const CONVERSIONES = {
-  whatsapp: process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_WHATSAPP || CONVERSION_ACTUAL,
-  llamada: process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_LLAMADA || undefined,
-  formulario: process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_FORMULARIO || CONVERSION_ACTUAL,
+const CONVERSIONES: Record<"whatsapp" | "llamada" | "formulario", string[]> = {
+  whatsapp: [
+    process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_WHATSAPP || CONVERSION_ACTUAL,
+    CONVERSION_CLIC_WHATSAPP,
+  ],
+  llamada: [process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_LLAMADA].filter((s): s is string => !!s),
+  formulario: [process.env.NEXT_PUBLIC_GOOGLE_ADS_SEND_TO_FORMULARIO || CONVERSION_ACTUAL],
 };
 
 const GA4_ID = process.env.NEXT_PUBLIC_GA4_ID || undefined;
 
 // Sin gtag (bloqueador o etiqueta desactivada) no se envía nada.
 export function reportarConversion(tipo: keyof typeof CONVERSIONES): void {
-  const sendTo = CONVERSIONES[tipo];
-  if (!sendTo || typeof window.gtag !== "function") return;
-  window.gtag("event", "conversion", {
-    send_to: sendTo,
-    pagina_origen: window.location.pathname,
-    transport_type: "beacon",
-  });
+  if (typeof window.gtag !== "function") return;
+  // Sin repetir: si la variable de WhatsApp ya apunta a "Clic WhatsApp", va una sola vez.
+  for (const sendTo of new Set(CONVERSIONES[tipo])) {
+    window.gtag("event", "conversion", {
+      send_to: sendTo,
+      pagina_origen: window.location.pathname,
+      transport_type: "beacon",
+    });
+  }
 }
 
 // Evento de GA4 con nombre propio (click_whatsapp / click_telefono) y la página de origen.
