@@ -228,10 +228,11 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
   "instalaciones-domiciliarias": {
     titulo: "Instalación eléctrica completa en Carlos Paz",
     descripcion:
-      "Instalación eléctrica completa para obra nueva o reforma en Carlos Paz y Punilla: cañerías, cableado, tablero y puesta a tierra. Con garantía escrita.",
+      "Electricista domiciliario en Carlos Paz y Punilla: instalación eléctrica completa para obra nueva o reforma, con cañerías, cableado, tablero y puesta a tierra.",
     etiqueta: "Instalación completa",
     h1: "Instalación eléctrica completa en Carlos Paz",
-    intro: "Para obra nueva o reforma: hacemos toda la instalación, desde las cañerías hasta el tablero.",
+    intro:
+      "Instalación eléctrica domiciliaria para obra nueva o reforma: hacemos todo, desde las cañerías hasta el tablero.",
     incluye: [
       "Cañerías y cajas en obra",
       "Cableado, tomas, llaves y bocas de luz",
@@ -257,6 +258,10 @@ export const CONTENIDO_SERVICIOS: Record<SlugServicio, ContenidoServicio> = {
       {
         q: "¿Necesito certificado para pedir la luz en una casa nueva?",
         a: `Sí, para un suministro nuevo la distribuidora pide el Certificado de Instalación Eléctrica Apta (Ley 10.281). ${CERTIFICADO_GESTION}.`,
+      },
+      {
+        q: "¿Hacen también trabajos chicos en casas?",
+        a: "Sí. Como electricistas domiciliarios también hacemos arreglos, agregamos tomacorrientes y bocas de luz y actualizamos tableros, sin que tenga que ser una obra.",
       },
       {
         q: "¿Cuánto tarda?",

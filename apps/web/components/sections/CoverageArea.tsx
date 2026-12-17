@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LINK_TELEFONO, LOCALIDADES, NEGOCIO } from "@voltis/shared/negocio";
+import { LINK_TELEFONO, LOCALIDADES, NEGOCIO, SLUG_ZONA_BASE, rutaZona } from "@voltis/shared/negocio";
 import { getZonas } from "@/lib/contenido";
 
 
@@ -45,8 +45,9 @@ export default async function CoverageArea() {
               {LOCALIDADES.map((z, i) => (
                 <div key={z.slug} className="flex items-center gap-2">
                   <span className="text-amber-500 font-bold text-sm">✓</span>
-                  {conPagina.has(z.slug) ? (
-                    <Link href={`/zonas/${z.slug}`} className="text-slate-200 text-sm hover:text-amber-400 underline-offset-2 hover:underline">
+                  {/* La zona base es esta misma portada: no se enlaza a sí misma. */}
+                  {z.slug !== SLUG_ZONA_BASE && conPagina.has(z.slug) ? (
+                    <Link href={rutaZona(z.slug)} className="text-slate-200 text-sm hover:text-amber-400 underline-offset-2 hover:underline">
                       {z.nombre}
                     </Link>
                   ) : (

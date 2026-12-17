@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SERVICIOS, SLUG_AIRE, rutaServicio } from "@voltis/shared/negocio";
+import { SERVICIOS, SLUG_AIRE, SLUG_ZONA_BASE, rutaServicio } from "@voltis/shared/negocio";
 import { SITE_URL } from "@/lib/site";
 import { getPosts, getProyectos, getZonas } from "@/lib/contenido";
 
@@ -32,7 +32,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url(rutaServicio(s.slug), { changeFrequency: "monthly", priority: s.slug === SLUG_AIRE ? 0.95 : 0.85 }),
     ),
     url("/zonas", { changeFrequency: "monthly", priority: 0.8 }),
-    ...publicados(zonas).map((z) =>
+    // La zona base redirige a la portada: no va en el sitemap.
+    ...publicados(zonas).filter((z) => z.slug !== SLUG_ZONA_BASE).map((z) =>
       url(`/zonas/${z.slug}`, { lastModified: z.updatedAt, changeFrequency: "monthly", priority: 0.8 }),
     ),
     url("/proyectos", { lastModified: ultimoProyecto, changeFrequency: "weekly", priority: 0.75 }),

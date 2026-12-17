@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { metaPagina } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { rutaServicio } from "@voltis/shared/negocio";
+import { rutaServicio, rutaZona } from "@voltis/shared/negocio";
 import ContactBanner from "@/components/sections/ContactBanner";
 import FotoImg from "@/components/ui/FotoImg";
 import Contenido from "@/components/ui/Contenido";
@@ -118,7 +118,7 @@ export default async function ProyectoPage({ params }: { params: Promise<{ slug:
               </Link>
             )}
             {p.zona && (
-              <Link href={`/zonas/${p.zona.slug}`} className="text-amber-700 font-semibold hover:underline">
+              <Link href={rutaZona(p.zona.slug)} className="text-amber-700 font-semibold hover:underline">
                 Electricista en {p.zona.nombre} →
               </Link>
             )}

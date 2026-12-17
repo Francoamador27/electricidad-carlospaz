@@ -173,3 +173,12 @@ export const LOCALIDADES = [
   { slug: "la-falda", nombre: "La Falda" },
   { slug: "la-cumbre", nombre: "La Cumbre" },
 ] as const;
+
+// Carlos Paz es la base: la búsqueda "electricista en Carlos Paz" la tiene que ganar la portada.
+// Una página /zonas/villa-carlos-paz competiría con ella, así que no se genera y redirige a "/"
+// (public/_redirects).
+export const SLUG_ZONA_BASE = "villa-carlos-paz";
+
+export function rutaZona(slug: string): string {
+  return slug === SLUG_ZONA_BASE ? "/" : `/zonas/${slug}`;
+}

@@ -10,8 +10,14 @@ export default function SeoText() {
         </h2>
         <p>
           En <strong>Voltis</strong> trabajamos como electricistas e instaladores de aire
-          acondicionado para casas y locales comerciales en Carlos Paz, Cosquín, La Falda, Valle Hermoso, La Cumbre, Icho Cruz, Cabalango,
-          Tanti, Bialet Massé, Santa María de Punilla y el resto del valle.
+          acondicionado para casas y locales comerciales. Villa Carlos Paz es nuestra base y desde acá
+          vamos a Cosquín, La Falda, Valle Hermoso, La Cumbre, Icho Cruz, Cabalango, Tanti, Bialet Massé,
+          Santa María y el resto del{" "}
+          <Link href="/zonas" className="text-copper-dark font-semibold hover:underline">valle de Punilla</Link>.
+        </p>
+        <p>
+          Si buscás un <strong>electricista domiciliario en Carlos Paz</strong>, vamos a tu casa o
+          departamento: desde un enchufe que dejó de andar hasta la instalación completa de una obra.
         </p>
         <p>
           Hacemos <Link href="/servicios/reparaciones-electricas" className="text-copper-dark font-semibold hover:underline">arreglos y búsqueda de fallas</Link>,{" "}
@@ -26,6 +32,13 @@ export default function SeoText() {
           <Link href={RUTA_AIRE} className="text-copper-dark font-semibold hover:underline">instalación de aires acondicionados split</Link>:
           colocamos el equipo y dejamos la línea eléctrica y la térmica que necesita, sin que tengas que
           llamar a nadie más.
+        </p>
+        <p>
+          En verano muchas instalaciones de Carlos Paz trabajan al límite: aires prendidos todo el día,
+          departamentos de alquiler temporario con más equipos de los que se pensaron y comercios con
+          horario extendido. Si alquilás tu propiedad, conviene revisar el{" "}
+          <Link href="/servicios/tableros-electricos" className="text-copper-dark font-semibold hover:underline">tablero</Link>{" "}
+          y los circuitos antes de la temporada.
         </p>
         <p>
           Cada trabajo tiene <strong>garantía escrita</strong>. Atendemos {NEGOCIO.horarioTexto}. Llamanos al{" "}

@@ -72,7 +72,8 @@ async function main() {
         tipo: "general" as const,
       },
       servicioId: idServicio.get(datos.servicio),
-      estado: "publicado" as const,
+      // Un post nuevo puede entrar como borrador para revisarlo en el panel antes de publicarlo.
+      estado: datos.estado === "borrador" ? ("borrador" as const) : ("publicado" as const),
       publicadoAt: new Date(`${datos.fecha}T12:00:00-03:00`),
     });
   }

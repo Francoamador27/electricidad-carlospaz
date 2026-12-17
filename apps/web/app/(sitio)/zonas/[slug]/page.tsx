@@ -12,12 +12,21 @@ import {
   getZonas,
   paramsOVacio,
 } from "@/lib/contenido";
-import { LINK_TELEFONO, NEGOCIO, RUTA_AIRE, SERVICIOS, linkWhatsapp, rutaServicio } from "@voltis/shared/negocio";
+import {
+  LINK_TELEFONO,
+  NEGOCIO,
+  RUTA_AIRE,
+  SERVICIOS,
+  SLUG_ZONA_BASE,
+  linkWhatsapp,
+  rutaServicio,
+} from "@voltis/shared/negocio";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return paramsOVacio(await getZonas());
+  // La zona base no tiene página propia: la portada es la de Carlos Paz.
+  return paramsOVacio((await getZonas()).filter((z) => z.slug !== SLUG_ZONA_BASE));
 }
 
 export async function generateMetadata({
