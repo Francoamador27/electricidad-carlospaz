@@ -10,6 +10,9 @@ routes = [
   { pattern = "voltiscba.com.ar/api/*", zone_name = "voltiscba.com.ar" },
   { pattern = "voltiscba.com.ar/admin/api/*", zone_name = "voltiscba.com.ar" },
   { pattern = "voltiscba.com.ar/img/*", zone_name = "voltiscba.com.ar" },
+  # Redirecciones 301 a voltiscba.com.ar (src/lib/redireccion.ts).
+  { pattern = "www.voltiscba.com.ar/*", zone_name = "voltiscba.com.ar" },
+  { pattern = "electricidadcarlospaz.proyectoswebsite.com/*", zone_name = "proyectoswebsite.com" },
 ]
 
 [vars]

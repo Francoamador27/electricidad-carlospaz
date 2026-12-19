@@ -19,18 +19,14 @@ Guía para pasar la rama `monorepo` a producción en **`voltiscba.com.ar`**.
 nameservers en NIC Argentina o donde lo compraste). La API, el panel y las fotos se sirven como
 rutas de `voltiscba.com.ar`.
 
-**`www` → sin `www`:** el sitio canónico es `https://voltiscba.com.ar`.
+**Redirecciones 301:** el sitio canónico es `https://voltiscba.com.ar`. El Worker redirige
+`www.voltiscba.com.ar` y el dominio anterior `electricidadcarlospaz.proyectoswebsite.com` (que
+conserva el posicionamiento y los links viejos, incluido el calendario `.ics`), con ruta y query
+(`apps/api/src/lib/redireccion.ts` y sus rutas en `wrangler.toml`). No hacen falta Redirect Rules.
 
-1. DNS → registro `CNAME` `www` → `voltiscba.com.ar`, **Proxied** (nube naranja).
-2. Rules → **Redirect Rules** → Create rule (plantilla "Redirect from WWW to root"):
-   hostname igual a `www.voltiscba.com.ar` → redirección dinámica
-   `concat("https://voltiscba.com.ar", http.request.uri.path)`, **301**, conservar query string.
-
-**Dominio anterior:** en la zona `proyectoswebsite.com`, una Redirect Rule igual para
-`electricidadcarlospaz.proyectoswebsite.com` → `https://voltiscba.com.ar` + ruta, **301**. Conserva
-el posicionamiento en Google y los links viejos (incluido el calendario `.ics`). Para que la regla
-actúe, el subdominio viejo tiene que seguir con un registro DNS proxied: si lo sacás de Custom
-domains de Pages, dejá un registro `AAAA` a `100::` proxied.
+Los dos hostnames necesitan un registro DNS **Proxied** (nube naranja) para que el Worker los
+reciba: `www` como `CNAME` a `voltiscba.com.ar`; el dominio anterior, si lo sacás de Custom domains
+de Pages, como `AAAA` a `100::`. La zona `proyectoswebsite.com` tiene que seguir en la cuenta.
 
 ## 3. Servicios de Cloudflare
 

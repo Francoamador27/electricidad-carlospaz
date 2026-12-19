@@ -8,6 +8,7 @@ import { auth } from "./routes/auth";
 import { servirFoto } from "./lib/fotos";
 import { calendarioPublico } from "./routes/avisos";
 import { tareasProgramadas } from "./lib/programadas";
+import { redireccionDominio } from "./lib/redireccion";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -37,7 +38,8 @@ app.onError((err, c) => {
 });
 
 export default {
-  fetch: app.fetch,
+  // www y el dominio anterior redirigen antes de llegar a las rutas.
+  fetch: (req: Request, env: Env, ctx: ExecutionContext) => redireccionDominio(req.url) ?? app.fetch(req, env, ctx),
   // Cron Trigger (cada 15 minutos): recordatorios de trabajos y resumen de las 7:00.
   scheduled(_controlador: ScheduledController, env: Env, ctx: ExecutionContext) {
     ctx.waitUntil(tareasProgramadas(env));
