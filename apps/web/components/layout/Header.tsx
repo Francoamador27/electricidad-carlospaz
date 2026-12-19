@@ -53,11 +53,12 @@ export default function Header() {
       <nav className="max-w-7xl mx-auto px-6 md:px-8 flex items-center justify-between">
         <Link href="/" className="flex items-center">
           <Image
-            src="/logo-voltis-200.webp"
+            src="/logo-voltis-h240.webp"
             alt="Voltis Instalaciones Eléctricas"
-            width={100}
-            height={100}
-            className="w-14 h-14 md:w-[100px] md:h-[100px] rounded-xl object-cover bg-white"
+            width={317}
+            height={240}
+            // El logo es horizontal y con fondo transparente: se muestra entero, sin recortarlo.
+            className="h-14 md:h-[88px] w-auto my-1.5"
             priority
           />
         </Link>

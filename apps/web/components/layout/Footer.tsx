@@ -10,13 +10,13 @@ export default function Footer() {
         {/* Brand */}
         <div className="md:col-span-1">
           <Link href="/" className="flex items-center gap-2.5 mb-4">
-            <div className="bg-white rounded-lg p-0.5">
+            <div className="bg-white rounded-lg px-2 py-1.5">
               <Image
-                src="/logo-voltis-200.webp"
+                src="/logo-voltis-h240.webp"
                 alt="Voltis Instalaciones Eléctricas"
-                width={40}
-                height={40}
-                className="rounded-md object-cover"
+                width={317}
+                height={240}
+                className="h-12 w-auto"
               />
             </div>
             <span className="font-display text-parchment font-bold text-lg">Voltis</span>
