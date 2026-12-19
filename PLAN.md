@@ -229,7 +229,7 @@ UTM, `gclid`, `gbraid` y `wbraid` se guardan en `sessionStorage` (con try/catch)
 
 ## 9. Pendientes de Franco
 
-- [x] Dominio: `electricidadcarlospaz.proyectoswebsite.com` (zona `proyectoswebsite.com` en Cloudflare).
+- [x] Dominio: `voltiscba.com.ar` (zona propia en Cloudflare; `www` redirige al dominio sin `www`). Antes: `electricidadcarlospaz.proyectoswebsite.com` (2026-12-19).
 - [ ] ¿Dirección física o solo área de servicio? Hoy el JSON-LD publica código postal y coordenadas.
 - [ ] Reseñas reales y fotos de trabajos reales (los proyectos actuales usan imágenes de stock).
 - [ ] Razón social / CUIT y email de contacto para la política de privacidad.

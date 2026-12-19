@@ -1,5 +1,5 @@
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://electricidadcarlospaz.proyectoswebsite.com";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://voltiscba.com.ar";
 
 // Perfil de Empresa de Google. Vacíos = no se muestran.
 export const GBP_URL = process.env.NEXT_PUBLIC_GBP_URL || undefined;

@@ -7,14 +7,14 @@ compatibility_flags = ["nodejs_compat"]
 
 # La API vive en el mismo dominio que el sitio: sin CORS en producción.
 routes = [
-  { pattern = "electricidadcarlospaz.proyectoswebsite.com/api/*", zone_name = "proyectoswebsite.com" },
-  { pattern = "electricidadcarlospaz.proyectoswebsite.com/admin/api/*", zone_name = "proyectoswebsite.com" },
-  { pattern = "electricidadcarlospaz.proyectoswebsite.com/img/*", zone_name = "proyectoswebsite.com" },
+  { pattern = "voltiscba.com.ar/api/*", zone_name = "voltiscba.com.ar" },
+  { pattern = "voltiscba.com.ar/admin/api/*", zone_name = "voltiscba.com.ar" },
+  { pattern = "voltiscba.com.ar/img/*", zone_name = "voltiscba.com.ar" },
 ]
 
 [vars]
 # En local se pisa con .dev.vars (http://localhost:3000).
-ALLOWED_ORIGINS = "https://electricidadcarlospaz.proyectoswebsite.com"
+ALLOWED_ORIGINS = "https://voltiscba.com.ar"
 # Aviso de consultas por SMTP de Hostinger. Usuario, contraseña y destino van como secretos:
 # SMTP_USER, SMTP_PASS y AVISO_DESTINO.
 SMTP_HOST = "smtp.hostinger.com"

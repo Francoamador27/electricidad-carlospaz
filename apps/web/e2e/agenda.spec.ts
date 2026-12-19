@@ -113,7 +113,7 @@ async function simular(page: Page) {
       });
     if (ruta === "/push/clave") return json({ configurado: true, clavePublica: "BPfake" });
     if (ruta === "/push/dispositivos") return json([]);
-    if (ruta === "/calendario") return json({ url: "https://electricidadcarlospaz.proyectoswebsite.com/api/agenda.ics?t=secreto" });
+    if (ruta === "/calendario") return json({ url: "https://voltiscba.com.ar/api/agenda.ics?t=secreto" });
     if (ruta === "/config") return json({});
     return json({ ok: false, error: "no_simulado" }, 404);
   });
@@ -210,7 +210,7 @@ test("configuración: calendario del iPhone y notificaciones", async ({ page }) 
   await page.goto("/admin/configuracion");
   await expect(page.getByRole("link", { name: "Suscribirme en el Calendario" })).toHaveAttribute(
     "href",
-    "webcal://electricidadcarlospaz.proyectoswebsite.com/api/agenda.ics?t=secreto",
+    "webcal://voltiscba.com.ar/api/agenda.ics?t=secreto",
   );
   await expect(page.getByRole("heading", { name: "Notificaciones en el celular" })).toBeVisible();
 });

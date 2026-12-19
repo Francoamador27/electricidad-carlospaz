@@ -22,7 +22,7 @@ export async function enviarPush(env: Env, mensaje: MensajePush): Promise<{ envi
   const db = getDb(env.DATABASE_URL);
   const subs = await db.select().from(schema.suscripcionesPush);
   const vapid = {
-    subject: env.VAPID_SUBJECT || "mailto:avisos@proyectoswebsite.com",
+    subject: env.VAPID_SUBJECT || "mailto:avisos@voltiscba.com.ar",
     publicKey: env.VAPID_PUBLIC_KEY,
     privateKey: env.VAPID_PRIVATE_KEY,
   };

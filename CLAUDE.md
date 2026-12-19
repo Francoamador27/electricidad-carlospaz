@@ -85,7 +85,7 @@ migraciones y el seed leen `DATABASE_URL` de `apps/api/.dev.vars`.
 
 ## Deploy y entornos
 
-- Un solo entorno: producción, en `electricidadcarlospaz.proyectoswebsite.com`. Paso a paso en
+- Un solo entorno: producción, en `voltiscba.com.ar`. Paso a paso en
   [DEPLOY.md](DEPLOY.md).
 - Sitio: Cloudflare Pages, build `pnpm --filter @voltis/web build`, salida `apps/web/out`.
 - API: Worker `voltis-api`, enganchado a `/api/*`, `/admin/api/*` y `/img/*` del mismo dominio

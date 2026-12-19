@@ -1,6 +1,6 @@
 # Despliegue en Cloudflare
 
-Guía para pasar la rama `monorepo` a producción en **`electricidadcarlospaz.proyectoswebsite.com`**.
+Guía para pasar la rama `monorepo` a producción en **`voltiscba.com.ar`**.
 
 > **Orden importante:** primero configurá Cloudflare (pasos 1 a 6) y recién después uní `monorepo`
 > con `master` (paso 7). Si el código nuevo llega a `master` con la configuración vieja de Pages,
@@ -15,15 +15,28 @@ Guía para pasar la rama `monorepo` a producción en **`electricidadcarlospaz.pr
 
 ## 2. Dominio en Cloudflare
 
-El sitio es un subdominio de `proyectoswebsite.com`, así que **`proyectoswebsite.com` tiene que estar
-en tu cuenta de Cloudflare** (Add a site → cambiar los nameservers donde lo compraste). La API, el
-panel y las fotos se sirven como rutas de `electricidadcarlospaz.proyectoswebsite.com`.
+**`voltiscba.com.ar` tiene que estar en tu cuenta de Cloudflare** (Add a site → cambiar los
+nameservers en NIC Argentina o donde lo compraste). La API, el panel y las fotos se sirven como
+rutas de `voltiscba.com.ar`.
+
+**`www` → sin `www`:** el sitio canónico es `https://voltiscba.com.ar`.
+
+1. DNS → registro `CNAME` `www` → `voltiscba.com.ar`, **Proxied** (nube naranja).
+2. Rules → **Redirect Rules** → Create rule (plantilla "Redirect from WWW to root"):
+   hostname igual a `www.voltiscba.com.ar` → redirección dinámica
+   `concat("https://voltiscba.com.ar", http.request.uri.path)`, **301**, conservar query string.
+
+**Dominio anterior:** en la zona `proyectoswebsite.com`, una Redirect Rule igual para
+`electricidadcarlospaz.proyectoswebsite.com` → `https://voltiscba.com.ar` + ruta, **301**. Conserva
+el posicionamiento en Google y los links viejos (incluido el calendario `.ics`). Para que la regla
+actúe, el subdominio viejo tiene que seguir con un registro DNS proxied: si lo sacás de Custom
+domains de Pages, dejá un registro `AAAA` a `100::` proxied.
 
 ## 3. Servicios de Cloudflare
 
 | Servicio | Dónde | Qué hacer | Qué anotar |
 | --- | --- | --- | --- |
-| **Turnstile** (antispam) | Turnstile → Add widget | Hostname `electricidadcarlospaz.proyectoswebsite.com`, modo Managed | Site key y Secret key |
+| **Turnstile** (antispam) | Turnstile → Add widget | Hostname `voltiscba.com.ar`, modo Managed | Site key y Secret key |
 
 ## 3b. Vercel Blob (fotos del panel)
 
@@ -72,13 +85,13 @@ Workers & Pages → tu proyecto de Pages → **Settings**:
 | Variable | Valor |
 | --- | --- |
 | `DATABASE_URL` | connection string de Neon |
-| `NEXT_PUBLIC_SITE_URL` | `https://electricidadcarlospaz.proyectoswebsite.com` |
+| `NEXT_PUBLIC_SITE_URL` | `https://voltiscba.com.ar` |
 | `NEXT_PUBLIC_API_URL` | *(no la definas: la API vive en el mismo dominio)* |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | site key de Turnstile |
-| `NEXT_PUBLIC_IMG_URL` | `https://electricidadcarlospaz.proyectoswebsite.com/img` (lo sirve el Worker) |
+| `NEXT_PUBLIC_IMG_URL` | `https://voltiscba.com.ar/img` (lo sirve el Worker) |
 | `NODE_VERSION` | `22` |
 
-**Custom domains** → agregá `electricidadcarlospaz.proyectoswebsite.com` (si ya está, dejalo).
+**Custom domains** → agregá `voltiscba.com.ar` (si ya está, dejalo).
 
 **Builds → Deploy hooks** → Add deploy hook (rama `master`) → copiá la URL.
 
@@ -136,11 +149,13 @@ y la API automáticamente.
 
 ## 8. Verificar
 
-- [ ] `https://electricidadcarlospaz.proyectoswebsite.com` carga; `/sitemap.xml`, `/robots.txt` y `/llms.txt` responden.
+- [ ] `https://voltiscba.com.ar` carga; `/sitemap.xml`, `/robots.txt` y `/llms.txt` responden.
 - [ ] Formulario de presupuesto → llega el email y aparece en Panel → Consultas.
 - [ ] `/admin` pide usuario y contraseña; con datos incorrectos no entra y tras 5 intentos se bloquea.
 - [ ] Subir una foto a un proyecto → **Publicar cambios** → en 1–2 minutos se ve en el sitio.
 - [ ] `https://<proyecto>.pages.dev` redirige al dominio (Pages → Custom domains).
+- [ ] `https://www.voltiscba.com.ar/servicios` y `https://electricidadcarlospaz.proyectoswebsite.com/servicios`
+      redirigen con 301 a `https://voltiscba.com.ar/servicios`.
 - [ ] [PageSpeed Insights](https://pagespeed.web.dev) móvil ≥ 90 y [prueba de resultados enriquecidos](https://search.google.com/test/rich-results) sin errores.
 
 ## 9. Google, Meta y Bing
